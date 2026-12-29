@@ -4,7 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../consts';
-import danilo from '../assets/danilo-sentado.png';
+import danilo from '../assets/danilo-trabalhando.jpg';
 import avatar from '../assets/avatar-danilo.jpg';
 
 const beliefs = [
@@ -60,25 +60,76 @@ const beliefs = [
 
 			<section class="bio" data-reveal>
 				<div class="bio-card">
-					<Image src={avatar} width={320} height={320} alt="" />
+					<Image src={danilo} width={640} height={800} alt="Danilo Florêncio trabalhando à mesa" />
 					<div>
-						<p class="kicker">Quem escreve</p>
-						<h2>{AUTHOR.name}</h2>
-						<p>
-							Danilo Florêncio é consultor de marketing e Head de Performance. Escreve para empresários, gestores e
-							CMOs. Credenciais e trajetória completa serão publicadas somente com confirmação e permissão.
-						</p>
+						<p class="kicker">Quem conduz</p>
+						<h2>Danilo Florencio, consultor de marketing e Head de Performance.</h2>
+						<p>Eu sou Danilo Florencio, consultor de marketing e Head de Performance na SEOK Wellness. Na Florencio Consultoria, eu trabalho com empresas que já vendem, já anunciam e já têm operação, mas estão estagnadas, gastando muito para conquistar cliente e retendo pouco depois da primeira compra.</p>
+						<p>Atendo qualquer segmento desde que a empresa já fature. Wellness, saúde e spa aparecem muito no meu trabalho porque são mercados onde eu atuo todos os dias, mas eles não são o limite da consultoria.</p>
 					</div>
 				</div>
 			</section>
 
+			<section class="beliefs light" data-reveal>
+				<p class="kicker">Trajetória</p>
+				<h2>De post bonito a sistema de crescimento.</h2>
+				<p>Minha trajetória começou no design e nas redes sociais, quando percebi cedo que post bonito não paga conta. Depois fui para performance e tráfego pago, trabalhando com campanhas, orçamento, segmentação, página, processo comercial e leitura de resultado.</p>
+				<p>Com o tempo, o trabalho deixou de ser só anúncio e passou a ser sistema: aquisição, qualificação, CRM, automação, retenção, recompra e indicação. É dessa leitura que nasce a Base Fiel. Tráfego traz gente. O que constrói empresa previsível é diferenciação, marca, relacionamento e cliente que volta.</p>
+			</section>
+
+			<section class="beliefs" data-reveal>
+				<p class="kicker">Experiência</p>
+				<h2>Onde eu atuei.</h2>
+				<ul>
+					<li>Head de Performance na SEOK Wellness, liderando operação de performance e jornada comercial de ponta a ponta, com diagnóstico de gargalos entre marketing e comercial, pipeline, qualificação de leads e automação de CRM.</li>
+					<li>Mentor na Beehive Mentoring.</li>
+					<li>Mídia e performance na HSTK, com contas de alto impacto como Tecnisa e marcas do Grupo Impettus, governança de orçamento, expansão de unidades e leitura para diretoria. Também passagem por redes sociais e aquisição na Rede de Academias Bluefit, referência em wellness.</li>
+					<li>XP Investimentos, com geração de leads para uma estrutura comercial ampla de SDRs, conteúdo para comunicação interna e relacionamento com investidores.</li>
+					<li>MOTIM, com mídia, growth, conteúdo de autoridade, inbound e presença de marca em canais de busca e resposta.</li>
+					<li>RankMyAPP, com mídia programática, anúncios nativos, anúncios em aplicativo e otimização de presença em lojas de aplicativo.</li>
+				</ul>
+				<p class="kicker">Formação</p>
+				<ul>
+					<li>Marketing pela Universidade Anhembi Morumbi.</li>
+					<li>Design Gráfico e Ilustração Digital pelo Senac.</li>
+					<li>Gestão de Tecnologia da Informação, em andamento, na Faculdade UniBF.</li>
+					<li>Especialização em WordPress pela Rock University.</li>
+					<li>Inglês em nível intermediário avançado.</li>
+				</ul>
+				<p class="kicker">Competências centrais</p>
+				<p>Custo de aquisição, valor do cliente ao longo do tempo, retorno sobre investimento, funil de vendas, governança de dados, CRM, automação e leitura de gargalo entre marketing e comercial.</p>
+			</section>
+
+			<section class="thesis" data-reveal>
+				<p class="kicker">Como eu penso</p>
+				<p>Eu não vendo anúncio isolado como solução. Anúncio sem diferenciação vira leilão de preço. Página sem promessa clara desperdiça clique. WhatsApp sem processo perde conversa boa. Base esquecida é dinheiro parado dentro da própria empresa.</p>
+				<p>Antes de mexer em verba, eu leio oferta, página, atendimento, processo comercial, pós-venda e base de clientes. Depois organizo prioridade, porque empresa que já fatura não precisa de mais barulho. Precisa de clareza para decidir onde colocar energia e dinheiro.</p>
+			</section>
+
+			<section class="beliefs light" data-reveal>
+				<p class="kicker">Método Base Fiel</p>
+				<h2>Quatro movimentos, nesta ordem.</h2>
+				<ol>
+					<li><strong>Diagnóstico e diferenciação.</strong> Abrir a operação: funil, campanha, processo comercial e base. Encontrar o gargalo e deixar claro por que o cliente escolheria a empresa sem comparar só preço.</li>
+					<li><strong>Intervenção.</strong> Atacar primeiro o que gera caixa e estanca desperdício, incluindo reativação de base esquecida e corte de campanha que queima dinheiro sem retorno.</li>
+					<li><strong>Sistema.</strong> Organizar aquisição, qualificação, automação, atendimento, retenção e fidelização, para a empresa parar de depender só de urgência e campanha nova.</li>
+					<li><strong>Aceleração.</strong> Transformar cliente bom em indicação, recompra e previsibilidade, com governança simples para o dono enxergar número e decidir sem achismo.</li>
+				</ol>
+			</section>
+
+			<section class="thesis" data-reveal>
+				<p class="kicker">Para quem é</p>
+				<p><strong>Para quem é:</strong> empresa que já fatura, já vende, já anuncia ou já tem demanda, tem time ou pelo menos operação rodando, e sente que o custo para conquistar cliente sobe enquanto a retenção continua fraca.</p>
+				<p><strong>Para quem não é:</strong> quem ainda não vende nada e procura milagre, quem quer só post bonito, quem quer promessa de resultado sem mudar processo e quem não tem caixa para mídia, time ou estrutura mínima de atendimento.</p>
+			</section>
+
 			<section class="contact" id="contato" aria-labelledby="contact-title" data-reveal>
-				<p class="kicker">Contato</p>
-				<h2 id="contact-title">Conversa sobre o caminho certo.</h2>
-				<p>
-					Para aplicar, use a <a href="https://florencioconsultoria.com.br/aplicar/">página de aplicação</a> ou fale pelo WhatsApp{' '}
-					<a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a>.
-				</p>
+				<p class="kicker">Próximo passo</p>
+				<h2 id="contact-title">Escolha o caminho certo para o seu momento.</h2>
+				<p><strong>Kit Base Fiel, R$ 97.</strong> Para começar pela ferramenta. Compra direta, com garantia de 7 dias: <a href="https://pay.cakto.com.br/n9z3cmd_1581724">comprar o Kit</a>.</p>
+				<p><strong>Diagnóstico Base Fiel, R$ 497.</strong> Para o mapa da verdade da operação e as prioridades de 30, 60 e 90 dias: <a href="https://florencioconsultoria.com.br/diagnostico/#diagnostico-form">quero o Diagnóstico</a>.</p>
+				<p><strong>Conversa de avaliação.</strong> Para quem ainda tem dúvidas sobre o que precisa para melhorar os resultados. <a href="#conversa">Agende no fim desta página</a>.</p>
+				<p>Mentoria e Consultoria Base Fiel são atendidas por aplicação, em <a href="https://florencioconsultoria.com.br/aplicar/">florencioconsultoria.com.br/aplicar</a>, sem promessa de vaga, preço final ou resultado. WhatsApp: <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a>.</p>
 			</section>
 		</main>
 		<Footer />
