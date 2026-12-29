@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
 			<Image src={logo} width={260} height={130} alt="Florencio Consultoria" class="foot-logo" />
 		</div>
 
-		<form id="form" class="form" novalidate autocomplete="on">
+		<form id="form" class="form" novalidate autocomplete="on" data-endpoint={FORM_ENDPOINT} data-wa={WHATSAPP_NUMBER}>
 			<input class="hp" type="text" name="site_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
 			<div class="row two">
@@ -97,10 +97,13 @@ const year = new Date().getFullYear();
 	</div>
 </footer>
 
-<script define:vars={{ endpoint: FORM_ENDPOINT }}>
+<script>
 	const form = document.getElementById('form') as HTMLFormElement | null;
 	const status = document.getElementById('status');
-	const waLink = document.getElementById('wa-link');
+	const waLink = document.getElementById('wa-link') as HTMLElement | null;
+	const waAnchor = waLink?.querySelector('a') ?? null;
+	const endpoint = form?.dataset.endpoint ?? '';
+	const waNumber = form?.dataset.wa ?? '';
 	const params = new URLSearchParams(location.search);
 	const utm = {
 		utm_source: params.get('utm_source') ?? '',
@@ -120,7 +123,7 @@ const year = new Date().getFullYear();
 		new FormData(form).forEach((value, key) => {
 			payload[key] = String(value);
 		});
-		// Perfil "Qualificado": faturamento a partir de R$ 150 mil e mídia a partir de R$ 5 mil (mesma regra do site).
+		// Perfil "Qualificado": mesma regra do site principal.
 		const fatIdx = form.querySelector<HTMLSelectElement>('select[name="fat"]')?.selectedIndex ?? 0;
 		const midiaIdx = form.querySelector<HTMLSelectElement>('select[name="midia"]')?.selectedIndex ?? 0;
 		const qualificado = fatIdx - 1 >= 2 && midiaIdx - 1 >= 1;
@@ -130,18 +133,35 @@ const year = new Date().getFullYear();
 			...utm,
 		});
 
-		const queued = navigator.sendBeacon(
-			endpoint,
-			new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=UTF-8' }),
-		);
+		const queued = endpoint
+			? navigator.sendBeacon(endpoint, new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=UTF-8' }))
+			: false;
+
+		// Mensagem pronta para o WhatsApp, igual ao site principal.
+		const text = [
+			'Olá, Danilo! Enviei minha aplicação pelo blog.',
+			`Nome: ${payload['nome'] ?? ''}`,
+			`Empresa: ${payload['empresa'] ?? ''}`,
+			`Cargo: ${payload['cargo'] ?? ''}`,
+			`Segmento: ${payload['segmento'] ?? ''}`,
+			`Faturamento: ${payload['fat'] ?? ''}`,
+			`Investimento em mídia: ${payload['midia'] ?? ''}`,
+			`Gargalo: ${payload['gargalo'] ?? ''}`,
+			`Formato: ${payload['formato_interesse'] ?? ''}`,
+		].join('\n');
+		const link = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+		if (waAnchor) waAnchor.href = link;
+
 		if (status) {
 			status.textContent = queued
-				? 'Recebido. Retorno pelo WhatsApp se houver aderência.'
+				? 'Recebido. Abrindo o WhatsApp para você concluir.'
 				: 'Não consegui enviar agora. Tente novamente.';
 		}
 		if (queued) {
 			form.reset();
 			waLink?.removeAttribute('hidden');
+			const w = window.open(link, '_blank', 'noopener');
+			if (!w) location.href = link;
 		}
 	});
 </script>
