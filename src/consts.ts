@@ -130,15 +130,17 @@ export const GARGALOS = [
 ];
 
 // Escada de ofertas, na mesma ordem do site principal.
-// Sem link de compra: Kit e curso ficam na lista de espera; os demais pedem aplicação.
+// Kit tem compra direta (checkout Cakto). Diagnóstico e demais pedem aplicação antes do pagamento; o checkout só é enviado após aprovação.
+// Curso segue na lista de espera.
 export const ESCADA = [
 	{
 		kicker: 'Entrada',
 		nome: 'Kit Base Fiel',
 		preco: 'R$ 97',
 		texto: 'Material para medir LTV, custo de aquisição e base.',
-		cta: 'Entrar na lista de espera',
-		href: '/captura/caixa-e-base/?formato=Kit%20Base%20Fiel',
+		cta: 'Comprar agora',
+		href: 'https://pay.cakto.com.br/n9z3cmd_1581724',
+		nota: 'Parcelado em até 12x, com juros por conta do cliente.',
 	},
 	{
 		kicker: 'Entrada',

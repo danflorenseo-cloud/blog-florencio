@@ -112,8 +112,9 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 								<span class="kicker light">{d.kicker}</span>
 								<strong>{d.nome}</strong>
 								<span class="price">{d.preco}</span>
+								{d.nota && <span class="nota">{d.nota}</span>}
 								<span>{d.texto}</span>
-								<a class="step-cta" href={d.href}>{d.cta} →</a>
+								<a class="step-cta" href={d.href} {...(d.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{d.cta} →</a>
 							</li>
 						))
 					}
@@ -538,6 +539,10 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		font-weight: 700;
 		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+	.next .nota {
+		font-size: 0.82em;
+		color: #e9c9cc;
 	}
 	.next li .kicker {
 		margin: 0;

@@ -89,9 +89,9 @@ No fim, a pergunta central continua a mesma. Quanto a sua empresa gasta para con
 
 ## Próximos passos
 
-## Kit Base Fiel, R$ 97, em lista de espera
+## Kit Base Fiel, R$ 97, compra direta
 
-O Kit Base Fiel reúne ferramentas para enxergar número, base e reativação sem depender de presença ao vivo. Ele é o passo para quem quer sair da impressão e colocar a própria conta na mesa, com calculadora completa, perguntas de diagnóstico rápido, plano de reativação e mensagens de apoio. O Kit entrega ferramenta e organização. Ele não entrega análise individual da sua empresa e não promete faturamento.
+O [Kit Base Fiel](https://pay.cakto.com.br/n9z3cmd_1581724) reúne ferramentas para enxergar número, base e reativação sem depender de presença ao vivo. Ele é o passo para quem quer sair da impressão e colocar a própria conta na mesa, com calculadora completa, perguntas de diagnóstico rápido, plano de reativação e mensagens de apoio. O Kit entrega ferramenta e organização. Ele não entrega análise individual da sua empresa e não promete faturamento.
 
 ## Quer a leitura da sua empresa? Diagnóstico Base Fiel, R$ 497
 
