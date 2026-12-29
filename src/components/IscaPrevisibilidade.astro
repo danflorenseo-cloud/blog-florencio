@@ -23,6 +23,7 @@ const itens = [
 			<ul>
 				{itens.map((item) => <li>{item}</li>)}
 			</ul>
+			<p class="isca__zip">Tudo em um único arquivo ZIP.</p>
 		</div>
 		<a class="isca__btn" href={href}>Receber o material</a>
 	</section>
@@ -58,6 +59,10 @@ const itens = [
 	.isca--destaque p {
 		margin: 0 0 0.6em;
 		color: #c9c7bf;
+	}
+	.isca--destaque .isca__zip {
+		font-size: 0.9em;
+		margin-top: 0.6em;
 	}
 	.isca--destaque ul {
 		margin: 0.4em 0 0;
