@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { CATEGORIES } from '../../consts';
+import { CATEGORY_IMAGES } from '../../lib/category-images';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const countFor = (slug: string) => posts.filter((p) => p.data.category === slug).length;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title="Categorias | Florencio Consultoria" description="Seis perguntas que decidem o crescimento da empresa: caixa, preço, marca, previsibilidade, pós-compra e bastidor." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro" data-reveal>
+				<p class="label">Categorias</p>
+				<h1>Seis perguntas que <span class="grad">decidem</span> o crescimento.</h1>
+				<p class="lede">Cada categoria começa por uma pergunta de decisão, não por uma ferramenta.</p>
+			</section>
+
+			<ul class="grid">
+				{CATEGORIES.map((c, i) => (
+					<li data-reveal>
+						<a class="cat-card" href={`/categorias/${c.slug}/`}>
+							<span class="cat-media">
+								<Image src={CATEGORY_IMAGES[c.slug]} width={800} height={520} alt="" />
+							</span>
+							<span class="scrim" aria-hidden="true"></span>
+							<span class="cat-body">
+								<span class="num">0{i + 1}</span>
+								<span class="cat-title">{c.name}</span>
+								<span class="cat-q">{c.question}</span>
+								<span class="cat-meta">{countFor(c.slug)} artigo(s) <span aria-hidden="true">→</span></span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		--gutter: max(1.25em, calc(50vw - 720px + 1.25em));
+		padding: 0 var(--gutter) 4em;
+	}
+	.intro {
+		padding: 3em 0 2em;
+	}
+	.label {
+		font-size: 0.8em;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-weight: 700;
+		color: #e8a0a8;
+		margin: 0 0 0.8em;
+	}
+	h1 {
+		font-size: clamp(2.4em, 5vw, 4em);
+		line-height: 1.02;
+		max-width: 18em;
+		margin: 0 0 0.4em;
+	}
+	.lede {
+		font-size: 1.1em;
+		color: #c9c7bf;
+		max-width: 36em;
+	}
+	.grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+	}
+	.cat-card {
+		position: relative;
+		display: block;
+		min-height: 380px;
+		border-radius: 24px;
+		overflow: hidden;
+		color: #fff;
+		text-decoration: none;
+		isolation: isolate;
+	}
+	.cat-media,
+	.cat-media :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
+		filter: grayscale(100%) contrast(1.05);
+		transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
+	}
+	.cat-card:hover .cat-media :global(img) {
+		transform: scale(1.05);
+		filter: none;
+	}
+	.scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(15, 15, 16, 0.1) 20%, rgba(15, 15, 16, 0.92) 100%);
+	}
+	.cat-body {
+		position: absolute;
+		inset: auto 0 0 0;
+		padding: 1.6em;
+		display: grid;
+		gap: 0.5em;
+	}
+	.num {
+		width: fit-content;
+		padding: 0.3em 0.8em;
+		border-radius: 999px;
+		background: var(--brand);
+		font-size: 0.75em;
+		font-weight: 700;
+	}
+	.cat-title {
+		font-family: 'Mona Sans', sans-serif;
+		font-size: 1.8em;
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+	}
+	.cat-q {
+		font-size: 0.95em;
+		color: #d8d6ce;
+	}
+	.cat-meta {
+		font-size: 0.85em;
+		color: #e8a0a8;
+		font-weight: 700;
+	}
+	@media (max-width: 900px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

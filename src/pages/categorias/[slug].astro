@@ -1,0 +1,238 @@
+---
+import { Image } from 'astro:assets';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { AUTHOR, CATEGORIES, getCategory } from '../../consts';
+import { CATEGORY_IMAGES } from '../../lib/category-images';
+import { getPublishedPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+	return CATEGORIES.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const cat = getCategory(slug!)!;
+const all = await getPublishedPosts();
+const posts = all.filter((p) => p.data.category === slug);
+const cover = CATEGORY_IMAGES[slug!];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={`${cat.name} | Florencio Consultoria`} description={cat.question} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero" data-reveal>
+				<div class="hero-text">
+					<nav class="crumbs" aria-label="Você está em"><a href="/categorias/">Categorias</a> / {cat.name}</nav>
+					<h1>{cat.name}</h1>
+					<p class="lede">{cat.question}</p>
+					<p class="count">{posts.length} artigo(s) nesta categoria</p>
+				</div>
+				<figure class="hero-media">
+					<Image src={cover} width={900} height={600} alt="" />
+				</figure>
+			</section>
+
+			<ul class="chips" aria-label="Outras categorias">
+				{CATEGORIES.map((c) => (
+					<li><a href={`/categorias/${c.slug}/`} aria-current={c.slug === slug ? 'page' : undefined}>{c.name}</a></li>
+				))}
+			</ul>
+
+			<section class="feed-wrap" aria-labelledby="feed-title">
+				<h2 id="feed-title">Artigos de {cat.name}</h2>
+				{
+					posts.length === 0 ? (
+						<p class="empty">Os artigos desta categoria estão em revisão.</p>
+					) : (
+						<ul class="feed">
+							{posts.map((post) => (
+								<li class="feedcard" data-reveal>
+									<a href={`/blog/${post.id}/`}>
+										<span class="feedcard__cover">
+											<Image src={post.data.heroImage ?? cover} width={600} height={400} alt="" />
+										</span>
+										<span class="feedcard__body">
+											<span class="feedcard__cat">{cat.name}</span>
+											<span class="feedcard__title">{post.data.title}</span>
+											<span class="feedcard__desc">{post.data.description}</span>
+											<span class="feedcard__meta">{AUTHOR.name} · <FormattedDate date={post.data.pubDate} /></span>
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					)
+				}
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		--gutter: max(1.25em, calc(50vw - 720px + 1.25em));
+		padding: 0 var(--gutter);
+	}
+	.hero {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3em;
+		align-items: center;
+		padding: 3em 0 2.5em;
+	}
+	.crumbs {
+		font-size: 0.85em;
+		color: #9d9b93;
+		margin-bottom: 1em;
+	}
+	.crumbs a {
+		color: #e8a0a8;
+	}
+	h1 {
+		font-size: clamp(2.6em, 6vw, 4.6em);
+		line-height: 1;
+		margin: 0 0 0.3em;
+	}
+	.lede {
+		font-size: 1.15em;
+		color: #c9c7bf;
+	}
+	.count {
+		font-size: 0.85em;
+		font-weight: 700;
+		color: #e8a0a8;
+	}
+	.hero-media {
+		margin: 0;
+	}
+	.hero-media :global(img) {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 24px;
+		filter: grayscale(100%) contrast(1.05);
+	}
+	.chips {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.chips a {
+		display: inline-flex;
+		padding: 0.55em 1em;
+		border-radius: 999px;
+		border: 1px solid rgba(244, 243, 238, 0.18);
+		color: #f4f3ee;
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.chips a:hover {
+		border-color: #b13a48;
+	}
+	.chips a[aria-current='page'] {
+		background: var(--brand);
+		border-color: transparent;
+		color: #fff;
+	}
+
+	.feed-wrap {
+		margin: 3.5em calc(-1 * var(--gutter)) 0;
+		padding: 4em var(--gutter) 5em;
+		background: #f4f3ee;
+		color: #2b2b2b;
+	}
+	.feed-wrap h2 {
+		font-size: 2.4em;
+		color: #1a1a1a;
+		margin: 0 0 1em;
+	}
+	.feed {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+	}
+	.feedcard {
+		background: #fff;
+		border-radius: 20px;
+		overflow: hidden;
+		border: 1px solid rgba(43, 43, 43, 0.08);
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+	}
+	.feedcard:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 16px 36px rgba(43, 43, 43, 0.12);
+	}
+	.feedcard a {
+		display: block;
+		height: 100%;
+		text-decoration: none;
+		color: #2b2b2b;
+	}
+	.feedcard__cover {
+		display: block;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+	}
+	.feedcard__cover :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	.feedcard__body {
+		display: grid;
+		gap: 0.5em;
+		padding: 1.3em 1.4em 1.5em;
+	}
+	.feedcard__cat {
+		width: fit-content;
+		padding: 0.3em 0.8em;
+		border-radius: 999px;
+		background: var(--brand);
+		color: #fff;
+		font-size: 0.72em;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+	.feedcard__title {
+		font-family: 'Mona Sans', sans-serif;
+		font-size: 1.3em;
+		font-weight: 700;
+		line-height: 1.2;
+		color: #1a1a1a;
+	}
+	.feedcard__desc {
+		font-size: 0.92em;
+		color: #4a4a46;
+	}
+	.feedcard__meta {
+		font-size: 0.82em;
+		color: #5b5b57;
+	}
+	.empty {
+		color: #5b5b57;
+	}
+	@media (max-width: 900px) {
+		.hero {
+			grid-template-columns: 1fr;
+		}
+		.feed {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

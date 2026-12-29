@@ -1,0 +1,181 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { AUTHOR, SITE_URL } from '../consts';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title="Política de Privacidade e Termos de Uso | Florencio Consultoria" description="Como tratamos seus dados pessoais e as condições de uso deste blog e do formulário de aplicação." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<p class="label">Documentos</p>
+			<h1>Privacidade e termos</h1>
+			<nav class="jump" aria-label="Seções desta página">
+				<a href="#privacidade">Política de Privacidade</a>
+				<a href="#termos">Termos de Uso</a>
+			</nav>
+
+			<section id="privacidade" aria-labelledby="priv-title">
+				<h2 id="priv-title">Política de Privacidade</h2>
+				<p>
+					Esta política explica como {AUTHOR.name} trata dados pessoais coletados por este site ({SITE_URL}), em
+					linha com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+				</p>
+
+				<h3>Dados coletados</h3>
+				<p>
+					O formulário de aplicação coleta: nome, empresa, cargo, site ou Instagram da empresa, WhatsApp,
+					segmento, faixa de faturamento, faixa de investimento em mídia paga, principal gargalo, formato de
+					interesse e observações opcionais. Não coletamos dados sensíveis.
+				</p>
+
+				<h3>Finalidade</h3>
+				<p>
+					Os dados são usados exclusivamente para analisar a sua aplicação e entrar em contato sobre os serviços de
+					consultoria, mentoria e implementação.
+				</p>
+
+				<h3>Como os dados são armazenados e tratados</h3>
+				<p>
+					Ao enviar o formulário, as respostas são registradas em uma planilha do Google, por meio de um script do
+					Google Apps Script. Esse armazenamento está sujeito às políticas do Google. Quando você fala conosco pelo
+					WhatsApp, o tratamento também segue as políticas dessa plataforma.
+				</p>
+
+				<h3>Parâmetros de campanha</h3>
+				<p>
+					Se você chegar ao site por um link com parâmetros de campanha (como utm_source, utm_medium e
+					utm_campaign), esses parâmetros são enviados junto com a aplicação para identificar a origem do contato.
+				</p>
+
+				<h3>Cookies e ferramentas de análise</h3>
+				<p>
+					Este site não usa ferramentas de análise de terceiros nem cookies de publicidade. Os dados do formulário não
+					são enviados a ferramentas de análise.
+				</p>
+
+				<h3>Base legal</h3>
+				<p>
+					O tratamento ocorre mediante o seu consentimento, marcado no próprio formulário, para análise da aplicação e
+					contato comercial.
+				</p>
+
+				<h3>Por quanto tempo guardamos os dados</h3>
+				<p>
+					Guardamos as aplicações enquanto forem necessárias para o contato e a análise, ou até você pedir a exclusão.
+				</p>
+
+				<h3>Seus direitos</h3>
+				<p>
+					Você pode pedir confirmação do tratamento, acesso, correção, anonimização, exclusão e a revogação do
+					consentimento. Para isso, fale conosco pelo WhatsApp informado no site.
+				</p>
+			</section>
+
+			<section id="termos" aria-labelledby="terms-title">
+				<h2 id="terms-title">Termos de Uso</h2>
+
+				<h3>Natureza do site</h3>
+				<p>
+					Este site apresenta os serviços de consultoria, mentoria e implementação de {AUTHOR.name}. O envio do
+					formulário é uma aplicação e não gera contrato nem garantia de atendimento.
+				</p>
+
+				<h3>Conteúdo educacional</h3>
+				<p>
+					Os artigos, vídeos e materiais deste site têm caráter educacional. Não substituem a análise específica da
+					sua empresa.
+				</p>
+
+				<h3>Ausência de garantia de resultado</h3>
+				<p>
+					Resultados de qualquer trabalho dependem de fatores como execução, mercado, orçamento e qualidade dos dados
+					de cada operação. Casos eventualmente citados são resultados passados e não representam promessa de
+					resultado futuro.
+				</p>
+
+				<h3>Propriedade intelectual</h3>
+				<p>
+					Textos, métodos e materiais deste site pertencem a {AUTHOR.name} e não podem ser reproduzidos sem
+					autorização.
+				</p>
+
+				<h3>Links externos</h3>
+				<p>
+					Links para serviços externos, como o WhatsApp e as redes sociais, seguem os termos e políticas próprios de
+					cada plataforma.
+				</p>
+
+				<h3>Alterações</h3>
+				<p>Estes termos podem ser atualizados. A versão em vigor é sempre a publicada nesta página.</p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		max-width: 760px;
+		margin: 0 auto;
+		padding: 3em 1.25em 0;
+	}
+	.label {
+		font-size: 0.8em;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-weight: 700;
+		color: #e8a0a8;
+		margin: 0 0 0.6em;
+	}
+	h1 {
+		font-size: clamp(2.2em, 5vw, 3.2em);
+		margin: 0 0 0.5em;
+	}
+	.warn {
+		display: inline-block;
+		padding: 0.4em 0.9em;
+		border-radius: 999px;
+		border: 1px solid rgba(177, 58, 72, 0.5);
+		color: #e8a0a8;
+		font-size: 0.85em;
+	}
+	.jump {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin: 1.5em 0 2em;
+	}
+	.jump a {
+		padding: 0.55em 1em;
+		border-radius: 999px;
+		border: 1px solid rgba(244, 243, 238, 0.18);
+		color: #f4f3ee;
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.jump a:hover {
+		border-color: #b13a48;
+	}
+	section {
+		padding: 1em 0 2em;
+		scroll-margin-top: 100px;
+	}
+	h2 {
+		font-size: 2em;
+		margin: 1em 0 0.6em;
+	}
+	h3 {
+		font-size: 1.2em;
+		margin: 1.4em 0 0.4em;
+		font-family: 'Mona Sans', sans-serif;
+	}
+	p {
+		color: #c9c7bf;
+	}
+</style>

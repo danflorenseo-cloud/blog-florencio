@@ -1,0 +1,262 @@
+---
+import { Image } from 'astro:assets';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { AUTHOR } from '../consts';
+import danilo from '../assets/danilo-sentado.png';
+import avatar from '../assets/avatar-danilo.jpg';
+
+const beliefs = [
+	{ t: 'Tráfego é ferramenta.', d: 'Anúncio coloca gente na porta. Quem decide o resultado é a base que volta, indica e paga pelo valor.' },
+	{ t: 'Base fiel antes de verba.', d: 'Antes de aumentar investimento, olhe o cliente que já comprou. É a conta mais barata da empresa.' },
+	{ t: 'Processo torna resultado replicável.', d: 'Sem rotina de leitura e responsáveis claros, cada mês começa do zero.' },
+	{ t: 'Número sem prova não entra.', d: 'Não publicamos resultado, logo ou depoimento sem comprovação e permissão.' },
+	{ t: 'Profundidade acima de amplitude.', d: 'Poucos temas, tratados até a decisão. Sem tutorial de plataforma e sem promessa de atalho.' },
+	{ t: 'Não paramos de aprender.', d: 'O mercado muda rápido. A tese se mantém quando a leitura é atualizada com dados reais.' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title="Sobre | Florencio Consultoria" description="Quem escreve o blog e qual tese orienta os artigos." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero" data-reveal>
+				<div class="hero-text">
+					<p class="label">Sobre</p>
+					<h1>Marketing para quem <span class="grad">decide</span> o rumo da empresa.</h1>
+					<p class="lede">
+						{AUTHOR.name} é consultor de marketing. Ajuda empresas que já vendem a enxergar aquisição, marca,
+						processo comercial e retenção como um sistema só.
+					</p>
+					<p class="role">{AUTHOR.role}</p>
+				</div>
+				<figure class="hero-photo">
+					<Image src={danilo} width={800} height={1000} alt="Danilo Florencio sentado em escritório" loading="eager" />
+				</figure>
+			</section>
+
+			<section class="thesis" data-reveal>
+				<p>Tráfego é ferramenta. O trabalho é construir <em>demanda que volta, indica e sustenta margem.</em></p>
+			</section>
+
+			<section class="beliefs light" aria-labelledby="beliefs-title" data-reveal>
+				<p class="kicker">No que acreditamos</p>
+				<h2 id="beliefs-title">Seis princípios que orientam cada artigo.</h2>
+				<ul class="grid">
+					{beliefs.map((b, i) => (
+						<li>
+							<span class="idx">0{i + 1}</span>
+							<h3>{b.t}</h3>
+							<p>{b.d}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="bio" data-reveal>
+				<div class="bio-card">
+					<Image src={avatar} width={320} height={320} alt="" />
+					<div>
+						<p class="kicker">Quem escreve</p>
+						<h2>{AUTHOR.name}</h2>
+						<p>
+							Danilo Florencio é consultor de marketing e Head de Performance. Escreve para empresários, gestores e
+							CMOs. Credenciais e trajetória completa serão publicadas somente com confirmação e permissão.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="contact" id="contato" aria-labelledby="contact-title" data-reveal>
+				<p class="kicker">Contato</p>
+				<h2 id="contact-title">Conversa sobre o caminho certo.</h2>
+				<p>Preencha o formulário de aplicação no rodapé ou fale pelo WhatsApp do site principal.</p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		--gutter: max(1.25em, calc(50vw - 720px + 1.25em));
+		padding: 0 var(--gutter);
+	}
+	.hero {
+		display: grid;
+		grid-template-columns: 1.2fr 0.9fr;
+		gap: 4em;
+		align-items: end;
+		padding: 3em 0 0;
+	}
+	.label {
+		font-size: 0.8em;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-weight: 700;
+		color: #e8a0a8;
+		margin: 0 0 0.8em;
+	}
+	h1 {
+		font-size: clamp(2.4em, 5vw, 4em);
+		line-height: 1.02;
+		margin: 0 0 0.5em;
+	}
+	.lede {
+		font-size: 1.1em;
+		color: #c9c7bf;
+		max-width: 34em;
+	}
+	.role {
+		font-weight: 700;
+		color: #e8a0a8;
+		margin-bottom: 2em;
+	}
+	.hero-photo {
+		margin: 0;
+	}
+	.hero-photo :global(img) {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 24px 24px 0 0;
+		filter: grayscale(100%) contrast(1.05);
+	}
+	.thesis {
+		margin: 3em calc(-1 * var(--gutter)) 0;
+		padding: 3em var(--gutter);
+		background: #161616;
+	}
+	.thesis p {
+		margin: 0;
+		font-size: clamp(1.6em, 3vw, 2.4em);
+		font-family: 'Mona Sans', sans-serif;
+		font-weight: 700;
+		line-height: 1.2;
+		max-width: 30em;
+	}
+	.thesis em {
+		font-style: normal;
+		background: var(--grad);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.light {
+		background: #f4f3ee;
+		color: #2b2b2b;
+	}
+	.beliefs {
+		margin: 0 calc(-1 * var(--gutter));
+		padding: 4em var(--gutter);
+	}
+	.kicker {
+		font-size: 0.75em;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-weight: 700;
+		color: #5c1a21;
+		margin: 0 0 0.6em;
+	}
+	.light h2 {
+		font-size: clamp(2em, 4vw, 3em);
+		color: #1a1a1a;
+		margin: 0 0 1.2em;
+		max-width: 20em;
+	}
+	.grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+	}
+	.grid li {
+		background: #fff;
+		border: 1px solid rgba(43, 43, 43, 0.08);
+		border-radius: 20px;
+		padding: 1.6em;
+	}
+	.idx {
+		display: inline-block;
+		padding: 0.3em 0.8em;
+		border-radius: 999px;
+		background: var(--brand);
+		color: #fff;
+		font-size: 0.75em;
+		font-weight: 700;
+	}
+	.grid h3 {
+		font-family: 'Mona Sans', sans-serif;
+		font-size: 1.35em;
+		color: #1a1a1a;
+		margin: 0.8em 0 0.4em;
+		line-height: 1.2;
+	}
+	.grid p {
+		color: #4a4a46;
+		margin: 0;
+	}
+
+	.bio {
+		padding: 4em 0 0;
+	}
+	.bio-card {
+		display: grid;
+		grid-template-columns: 220px 1fr;
+		gap: 2em;
+		align-items: center;
+		padding: 2em;
+		border-radius: 24px;
+		background: #17171a;
+		border: 1px solid rgba(244, 243, 238, 0.08);
+	}
+	.bio-card :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: 20px;
+		filter: grayscale(100%);
+	}
+	.bio h2 {
+		font-size: 2em;
+		margin: 0 0 0.4em;
+	}
+	.bio p:last-child {
+		color: #c9c7bf;
+		margin: 0;
+	}
+
+	.contact {
+		margin: 4em calc(-1 * var(--gutter)) 0;
+		padding: 3em var(--gutter) 4em;
+		background: radial-gradient(900px 400px at 85% 0%, #5c1a21 0%, #5c1a21 45%, #1c0d10 100%);
+	}
+	.contact .kicker {
+		color: #f4f3ee;
+	}
+	.contact h2 {
+		font-size: clamp(2em, 4vw, 3em);
+		margin: 0 0 0.4em;
+	}
+	.contact p:last-child {
+		color: #e9c9cc;
+		margin: 0;
+	}
+
+	@media (max-width: 900px) {
+		.hero,
+		.bio-card {
+			grid-template-columns: 1fr;
+		}
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,59 +1,550 @@
 ---
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { CATEGORIES, SITE_DESCRIPTION, SITE_TITLE, getCategory } from '../consts';
+import { getPublishedPosts } from '../lib/posts';
+import danilo from '../assets/danilo-sentado.png';
+import { CATEGORY_IMAGES } from '../lib/category-images';
+
+const posts = (await getPublishedPosts()).slice(0, 3);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="hero">
+				<div class="hero-text">
+					<p class="label">Para empresários, gestores e CMOs</p>
+					<h1>Crescer sem depender de anúncio caro, desconto e <span class="grad">cliente novo</span> todo mês.</h1>
+					<p class="lede">
+						Leituras de Danilo Florencio sobre aquisição, marca, retenção, LTV e previsibilidade para
+						empresas que já vendem e querem construir base fiel.
+					</p>
+					<p class="actions">
+						<a class="btn primary" href="/blog/">Ler os artigos</a>
+						<a class="btn ghost" href="/sobre/">Conhecer Danilo</a>
+					</p>
+					<p class="proof">Sem número, logo ou depoimento sem comprovação e permissão.</p>
+				</div>
+				<figure class="hero-photo">
+					<Image src={danilo} width={640} height={800} alt="Danilo Florencio sentado em escritório" loading="eager" />
+				</figure>
+			</section>
+
+			<div class="marquee" aria-hidden="true">
+				<div class="marquee-track">
+					{CATEGORIES.map((c) => (
+						<span><a href={`/categorias/${c.slug}/`}>{c.name}</a> <i>+</i></span>
+					))}
+					{CATEGORIES.map((c) => (
+						<span aria-hidden="true"><a href={`/categorias/${c.slug}/`} tabindex="-1">{c.name}</a> <i>+</i></span>
+					))}
+				</div>
+			</div>
+
+			<section class="thesis" aria-label="Tese Base Fiel">
+				<p>Tráfego é ferramenta.</p>
+				<p>Empresa forte constrói <em>base fiel</em>: recompra, indicação e margem que não depende de desconto.</p>
+			</section>
+
+			<section class="block light" aria-labelledby="cats-title" data-reveal>
+				<p class="kicker">Seis perguntas que decidem o crescimento</p>
+				<h2 id="cats-title">Por onde começar</h2>
+				<ul class="cards">
+					{
+						CATEGORIES.map((c, i) => (
+							<li data-spot>
+								<a href={`/categorias/${c.slug}/`}>
+									<Image class="cover" src={CATEGORY_IMAGES[c.slug]} width={520} height={300} alt="" />
+									<span class="num">0{i + 1}</span>
+									<span class="card-title">{c.name}</span>
+									<span class="card-question">{c.question}</span>
+									<span class="arrow" aria-hidden="true">→</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section class="block light" aria-labelledby="latest-title" data-reveal>
+				<p class="kicker">Leituras recentes</p>
+				<h2 id="latest-title">Últimos artigos</h2>
+				{
+					posts.length === 0 ? (
+						<p class="empty">Os primeiros artigos estão em revisão e entram aqui quando aprovados.</p>
+					) : (
+						<ul class="posts">
+							{posts.map((post) => {
+								const cat = getCategory(post.data.category);
+								return (
+									<li>
+										<p class="kicker">{cat?.name}</p>
+										<h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+										<p>{post.data.description}</p>
+										<p class="date"><FormattedDate date={post.data.pubDate} /></p>
+									</li>
+								);
+							})}
+						</ul>
+					)
+				}
+			</section>
+
+			<section class="next" aria-labelledby="next-title" data-reveal>
+				<p class="kicker light">Próximo passo</p>
+				<h2 id="next-title">Escolha o tamanho da conversa</h2>
+				<ol>
+					<li>
+						<strong>Quero enxergar meu número.</strong>
+						<span>Kit Base Fiel</span>
+						<span class="soon">Em breve</span>
+					</li>
+					<li>
+						<strong>Quero leitura da minha empresa.</strong>
+						<span>Diagnóstico Base Fiel</span>
+						<span class="soon">Em breve</span>
+					</li>
+					<li>
+						<strong>Quero construir com acompanhamento.</strong>
+						<a href="/sobre/#contato">Conversar sobre o caminho certo</a>
+					</li>
+				</ol>
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		--gutter: max(1.25em, calc(50vw - 720px + 1.25em));
+		max-width: none;
+		margin: 0;
+		padding: 0 var(--gutter);
+	}
+	.kicker {
+		font-size: 0.78em;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: #e8a0a8;
+		font-weight: 700;
+		margin: 0 0 0.6em;
+	}
+	.kicker.light {
+		color: #e9c9cc;
+	}
+
+	/* Hero */
+	.hero {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		gap: 4em;
+		align-items: end;
+		background: #161616;
+		color: #f4f3ee;
+		margin: 0 calc(-1 * var(--gutter));
+		padding: 3em var(--gutter) 0;
+		overflow: hidden;
+	}
+	.hero .inner-spacer {
+		height: 0;
+	}
+	.hero-text {
+		padding: 1em 0 3em 2em;
+	}
+	.grad {
+		background: linear-gradient(100deg, #b13a48 0%, #b13a48 55%, #8a2c36 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+	.hero .label {
+		font-size: 0.85em;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #e8a0a8;
+		font-weight: 700;
+		margin: 1.5em 0 1em;
+	}
+	h1 {
+		font-family: 'Space Grotesk', var(--font-atkinson), sans-serif;
+		font-size: 3.4em;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		margin: 0 0 0.45em;
+		color: #fff;
+	}
+	.lede {
+		font-size: 1.05em;
+		color: #c9c7bf;
+		max-width: 34em;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75em;
+		margin: 1.75em 0 1em;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
+		padding: 0 1.5em;
+		border-radius: var(--r-ctrl);
+		text-decoration: none;
+		font-weight: 700;
+		font-size: 0.95em;
+	}
+	.btn.primary {
+		background: var(--brand);
+		color: #fff;
+	}
+	.btn.ghost {
+		color: #f4f3ee;
+		border: 1px solid rgba(244, 243, 238, 0.35);
+	}
+	.btn.ghost:hover {
+		background: rgba(244, 243, 238, 0.08);
+	}
+	.btn:hover {
+		filter: brightness(1.1);
+	}
+	.btn:focus-visible {
+		outline: 3px solid #5c1a21;
+		outline-offset: 3px;
+	}
+	.proof {
+		font-size: 0.82em;
+		color: #8f8d86;
+	}
+	.hero-photo {
+		margin: 0;
+		position: relative;
+		align-self: end;
+	}
+	.hero-photo img {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: var(--r-card);
+		filter: grayscale(100%) contrast(1.05);
+	}
+
+	/* Tese: faixa grafite */
+	.thesis {
+		background: #2b2b2b;
+		color: #f4f3ee;
+		margin: 3em calc(-1 * var(--gutter)) 0;
+		padding: 2.5em var(--gutter);
+		display: grid;
+		grid-template-columns: 1fr 1.4fr;
+		gap: 1.5em;
+		align-items: center;
+	}
+	.thesis p {
+		margin: 0;
+		font-size: 1.6em;
+		line-height: 1.25;
+		font-weight: 700;
+	}
+	.thesis p:first-child {
+		color: #e9c9cc;
+	}
+	.thesis em {
+		font-style: normal;
+		border-bottom: 3px solid #8a2c36;
+	}
+
+	.block {
+		padding: 3.5em 0 1em;
+	}
+	h2 {
+		font-size: 2.2em;
+		margin: 0 0 1em;
+	}
+
+	/* Cards de categoria */
+	.cards {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+	}
+	.cards a {
+		border-radius: var(--r-card);
+		border: 1px solid rgba(244, 243, 238, 0.08);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		min-height: 260px;
+		box-sizing: border-box;
+		padding: 1.5em;
+		background: #0f0f10;
+		color: #f4f3ee;
+		text-decoration: none;
+		transition: background 0.2s ease;
+	}
+	.cards a:hover {
+		background: #17171a;
+	}
+	.cards a:focus-visible {
+		outline: 3px solid #5c1a21;
+		outline-offset: -3px;
+	}
+	/* Seções em off-white: alternam com as escuras para dar ritmo à página */
+	.block.light {
+		margin: 3em calc(-1 * var(--gutter)) 0;
+		padding: 4em var(--gutter);
+		background: #f4f3ee;
+		color: #2b2b2b;
+	}
+	.light h2,
+	.light .card-title,
+	.light .posts h3 a {
+		color: #1a1a1a;
+	}
+	.light .card-question,
+	.light .posts p {
+		color: #4a4a46;
+	}
+	.light .kicker,
+	.light .card-title + .num {
+		color: #5c1a21;
+	}
+	.light .num {
+		color: #5c1a21;
+	}
+	.light .cards a {
+		background: #ffffff;
+		border-color: rgba(43, 43, 43, 0.1);
+	}
+	.light .cards a:hover {
+		background: #ffffff;
+		border-color: #b13a48;
+	}
+	.light .arrow {
+		color: #b13a48;
+	}
+	.light .posts li {
+		background: #ffffff;
+		border: 1px solid rgba(43, 43, 43, 0.08);
+	}
+	.light .date,
+	.light .empty {
+		color: #5b5b57;
+	}
+	.light .cover {
+		filter: grayscale(100%) contrast(1.05);
+	}
+	.marquee {
+		overflow: hidden;
+		margin: 2.5em calc(-1 * var(--gutter)) 0;
+		padding: 1em 0;
+		border-block: 1px solid rgba(244, 243, 238, 0.1);
+		background: #0f0f10;
+	}
+	.marquee-track {
+		display: flex;
+		width: max-content;
+		animation: marquee 38s linear infinite;
+		font-family: 'Space Grotesk', sans-serif;
+		font-size: clamp(0.95em, 1.6vw, 1.25em);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+	}
+	.marquee:hover .marquee-track {
+		animation-play-state: paused;
+	}
+	.marquee-track span {
+		padding-right: 0.6em;
+		color: #f4f3ee;
+	}
+	.marquee-track a {
+		color: inherit;
+		text-decoration: none;
+		transition: color 0.2s ease;
+	}
+	.marquee-track a:hover,
+	.marquee-track a:focus-visible {
+		color: #e8a0a8;
+	}
+	.marquee-track i {
+		font-style: normal;
+		background: var(--grad);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		padding: 0 0.4em;
+	}
+	@keyframes marquee {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+	.cards a {
+		background:
+			radial-gradient(260px circle at var(--x, 50%) var(--y, 0%), rgba(177, 58, 72, 0.22), transparent 70%),
+			#17171a;
+	}
+	.cover {
+		display: block;
+		width: calc(100% + 3em);
+		height: 150px;
+		object-fit: cover;
+		border-radius: 0;
+		margin: -1.5em -1.5em 0;
+		filter: grayscale(100%) contrast(1.05);
+	}
+	.cards a:hover .cover {
+		filter: none;
+	}
+	.num {
+		font-size: 0.85em;
+		color: #b13a48;
+		font-weight: 700;
+		margin-bottom: auto;
+	}
+	.card-title {
+		display: block;
+		font-size: 1.3em;
+		font-weight: 700;
+		color: #f4f3ee;
+		margin: 1.2em 0 0.4em;
+		line-height: 1.15;
+	}
+	.card-question {
+		display: block;
+		font-size: 0.9em;
+		color: #b5b3ab;
+	}
+	.arrow {
+		position: absolute;
+		right: 1.25em;
+		bottom: 1em;
+		color: #e8a0a8;
+		font-size: 1.3em;
+		transition: transform 0.2s ease;
+	}
+	.cards a:hover .arrow {
+		transform: translateX(4px);
+	}
+
+	/* Artigos */
+	.posts {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2em;
+	}
+	.posts li {
+		background: var(--surface);
+		border-radius: var(--r-card);
+		padding: 1.5em;
+	}
+	.posts h3 {
+		font-size: 1.35em;
+		margin: 0.3em 0 0.5em;
+		line-height: 1.2;
+	}
+	.posts h3 a {
+		color: #f4f3ee;
+	}
+	.posts .kicker {
+		margin-bottom: 0.2em;
+	}
+	.date,
+	.empty {
+		font-size: 0.88em;
+		color: #9d9b93;
+	}
+
+	/* Próximo passo */
+	.next {
+		margin: 4em calc(-1 * var(--gutter)) 0;
+		padding: 3em var(--gutter) 3.5em;
+		background: radial-gradient(900px 400px at 85% 0%, #5c1a21 0%, #5c1a21 45%, #1c0d10 100%);
+		color: #f4f3ee;
+	}
+	.next > * {
+		max-width: 1440px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.next h2 {
+		color: #fff;
+		margin-bottom: 1.2em;
+	}
+	.next ol {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5em;
+	}
+	.next li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3em;
+		padding: 1.5em;
+		border-radius: var(--r-card);
+		background: rgba(15, 15, 16, 0.25);
+		border: 1px solid rgba(244, 243, 238, 0.15);
+	}
+	.next li strong {
+		font-size: 1.1em;
+		color: #fff;
+	}
+	.next li span,
+	.next li a {
+		font-size: 0.92em;
+		color: #e9c9cc;
+	}
+	.next li a {
+		color: #fff;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.soon {
+		font-style: italic;
+		opacity: 0.8;
+	}
+
+	@media (max-width: 860px) {
+		.hero,
+		.thesis {
+			grid-template-columns: 1fr;
+		}
+		.hero-photo {
+			order: -1;
+			max-width: 420px;
+		}
+		h1 {
+			font-size: 2.3em;
+		}
+		.cards,
+		.posts,
+		.next ol {
+			grid-template-columns: 1fr;
+		}
+		.cards a {
+			min-height: 0;
+		}
+	}
+</style>

@@ -1,0 +1,33 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { CATEGORIES } from '../consts';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title="Página não encontrada | Florencio Consultoria" description="Esta página não existe ou foi movida." noindex={true} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Não encontramos esta página</h1>
+			<p>Ela pode ter mudado de endereço. Tente uma destas entradas:</p>
+			<ul>
+				<li><a href="/blog/">Todos os artigos</a></li>
+				{CATEGORIES.map((c) => <li><a href={`/categorias/${c.slug}/`}>{c.name}</a></li>)}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 2em 1em;
+	}
+</style>

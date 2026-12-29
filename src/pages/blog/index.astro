@@ -1,112 +1,372 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { AUTHOR, CATEGORIES, getCategory } from '../../consts';
+import { CATEGORY_IMAGES } from '../../lib/category-images';
+import { getPublishedPosts } from '../../lib/posts';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = await getPublishedPosts();
+const [featured, ...rest] = posts;
+const featuredRest = posts.slice(1, 3);
+const countFor = (slug: string) => posts.filter((p) => p.data.category === slug).length;
+const coverFor = (category: string) => CATEGORY_IMAGES[category];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
+		<BaseHead title="Artigos | Florencio Consultoria" description="Artigos sobre aquisição, marca, retenção e previsibilidade para quem decide." />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<section>
-				<ul>
-					{posts.map((post) => (
-						<li>
-							<a href={`/blog/${post.id}/`}>
-								{post.data.heroImage && (
-									<Image width={720} height={360} src={post.data.heroImage} alt="" />
-								)}
-								<h4 class="title">{post.data.title}</h4>
-								<p class="date">
-									<FormattedDate date={post.data.pubDate} />
-								</p>
+			<section class="intro" data-reveal>
+				<p class="label">Blog Florencio</p>
+				<h1>Artigos que pensam a <span class="grad">decisão</span> da empresa.</h1>
+				<p class="lede">Para dono, gestor e CMO. Tráfego entra como ferramenta, nunca como assunto principal.</p>
+			</section>
+
+			{
+				featured && (
+					<section class="featured" aria-label="Destaques" data-reveal>
+						<a class="dcard dcard--big" href={`/blog/${featured.id}/`}>
+							<span class="dcard__media">
+								<Image src={featured.data.heroImage ?? coverFor(featured.data.category)} width={1000} height={700} alt="" />
+							</span>
+							<span class="dcard__scrim" aria-hidden="true"></span>
+							<span class="dcard__body">
+								<span class="tags"><span class="tag">{getCategory(featured.data.category)?.name}</span></span>
+								<span class="dcard__title">{featured.data.title}</span>
+								<span class="dcard__meta">{AUTHOR.name} · <FormattedDate date={featured.data.pubDate} /></span>
+							</span>
+						</a>
+						{featuredRest.map((post) => (
+							<a class="dcard" href={`/blog/${post.id}/`}>
+								<span class="dcard__media">
+									<Image src={post.data.heroImage ?? coverFor(post.data.category)} width={700} height={500} alt="" />
+								</span>
+								<span class="dcard__scrim" aria-hidden="true"></span>
+								<span class="dcard__body">
+									<span class="tags"><span class="tag">{getCategory(post.data.category)?.name}</span></span>
+									<span class="dcard__title">{post.data.title}</span>
+									<span class="dcard__meta"><FormattedDate date={post.data.pubDate} /></span>
+								</span>
 							</a>
-						</li>
+						))}
+					</section>
+				)
+			}
+
+			<section class="feed-wrap light" aria-labelledby="all-title">
+				<div class="sechead" data-reveal>
+					<h2 id="all-title">Todos os artigos</h2>
+					<label class="search">
+						<span class="sr-only">Buscar por tema</span>
+						<input id="q" type="search" placeholder="Buscar: LTV, recompra, desconto" autocomplete="off" />
+					</label>
+				</div>
+
+				<ul class="chips" aria-label="Categorias">
+					<li><a href="/blog/" aria-current="page">Todos <span>{posts.length}</span></a></li>
+					{CATEGORIES.map((c) => (
+						<li><a href={`/categorias/${c.slug}/`}>{c.name} <span>{countFor(c.slug)}</span></a></li>
 					))}
 				</ul>
+
+				{
+					posts.length === 0 ? (
+						<p class="empty">Os primeiros artigos estão em revisão e entram aqui quando aprovados.</p>
+					) : (
+						<ul id="list" class="feed">
+							{posts.map((post) => (
+								<li class="feedcard" data-search={`${post.data.title} ${post.data.description} ${getCategory(post.data.category)?.name ?? ''}`.toLowerCase()} data-reveal>
+									<a href={`/blog/${post.id}/`}>
+										<span class="feedcard__cover">
+											<Image src={post.data.heroImage ?? coverFor(post.data.category)} width={600} height={400} alt="" />
+										</span>
+										<span class="feedcard__body">
+											<span class="feedcard__cat">{getCategory(post.data.category)?.name}</span>
+											<span class="feedcard__title">{post.data.title}</span>
+											<span class="feedcard__desc">{post.data.description}</span>
+											<span class="feedcard__meta"><FormattedDate date={post.data.pubDate} /></span>
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					)
+				}
+				<p id="no-match" class="empty" hidden>Nenhum artigo encontrado para essa busca.</p>
 			</section>
 		</main>
 		<Footer />
+		<script>
+			const input = document.getElementById('q') as HTMLInputElement | null;
+			const items = Array.from(document.querySelectorAll<HTMLElement>('#list > li'));
+			const none = document.getElementById('no-match');
+			input?.addEventListener('input', () => {
+				const term = input.value.trim().toLowerCase();
+				let shown = 0;
+				for (const item of items) {
+					const match = !term || (item.dataset.search ?? '').includes(term);
+					item.hidden = !match;
+					if (match) shown++;
+				}
+				if (none) none.hidden = shown > 0 || items.length === 0;
+			});
+		</script>
 	</body>
 </html>
+
+<style>
+	main {
+		--gutter: max(1.25em, calc(50vw - 720px + 1.25em));
+		padding: 0 var(--gutter);
+	}
+	.intro {
+		padding: 3em 0 2em;
+	}
+	.label {
+		font-size: 0.8em;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-weight: 700;
+		color: #e8a0a8;
+		margin: 0 0 0.8em;
+	}
+	h1 {
+		font-size: clamp(2.4em, 5vw, 4em);
+		line-height: 1.02;
+		max-width: 18em;
+		margin: 0 0 0.4em;
+	}
+	.lede {
+		font-size: 1.1em;
+		color: #c9c7bf;
+		max-width: 36em;
+	}
+
+	/* Destaque: um card grande e dois menores */
+	.featured {
+		display: grid;
+		grid-template-columns: 1.5fr 1fr;
+		grid-template-rows: auto auto;
+		gap: 16px;
+	}
+	.dcard {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		border-radius: 24px;
+		min-height: 300px;
+		color: #fff;
+		text-decoration: none;
+		isolation: isolate;
+	}
+	.dcard--big {
+		grid-row: span 2;
+		min-height: 560px;
+	}
+	.dcard__media,
+	.dcard__media :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
+		transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	.dcard:hover .dcard__media :global(img) {
+		transform: scale(1.04);
+	}
+	.dcard__scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(15, 15, 16, 0) 25%, rgba(15, 15, 16, 0.9) 100%);
+	}
+	.dcard__body {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		padding: 1.6em;
+		display: grid;
+		gap: 0.5em;
+	}
+	.tags {
+		display: flex;
+		gap: 0.4em;
+	}
+	.tag,
+	.feedcard__cat {
+		display: inline-block;
+		padding: 0.3em 0.8em;
+		border-radius: 999px;
+		background: var(--brand);
+		color: #fff;
+		font-size: 0.72em;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		width: fit-content;
+	}
+	.dcard__title {
+		font-family: 'Mona Sans', sans-serif;
+		font-size: 1.9em;
+		font-weight: 700;
+		line-height: 1.12;
+		letter-spacing: -0.02em;
+	}
+	.dcard:not(.dcard--big) .dcard__title {
+		font-size: 1.35em;
+	}
+	.dcard__meta {
+		font-size: 0.85em;
+		color: #d8d6ce;
+	}
+
+	/* Feed em off-white */
+	.feed-wrap {
+		margin: 4em calc(-1 * var(--gutter)) 0;
+		padding: 4em var(--gutter) 5em;
+		background: #f4f3ee;
+		color: #2b2b2b;
+	}
+	.sechead {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1em;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 1.2em;
+	}
+	.sechead h2 {
+		font-size: 2.4em;
+		margin: 0;
+		color: #1a1a1a;
+	}
+	.search {
+		flex: 0 1 380px;
+	}
+	.search input {
+		width: 100%;
+		min-height: 48px;
+		padding: 0.7em 1.2em;
+		border: 1px solid rgba(43, 43, 43, 0.2);
+		border-radius: 999px;
+		background: #fff;
+		color: #1a1a1a;
+		font: inherit;
+		box-sizing: border-box;
+	}
+	.search input:focus-visible {
+		outline: 3px solid #b13a48;
+		outline-offset: 2px;
+	}
+	.chips {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 2.5em;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.chips a {
+		display: inline-flex;
+		gap: 0.5em;
+		align-items: center;
+		padding: 0.55em 1em;
+		border-radius: 999px;
+		border: 1px solid rgba(43, 43, 43, 0.15);
+		background: #fff;
+		color: #2b2b2b;
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.chips a:hover {
+		border-color: #b13a48;
+	}
+	.chips a[aria-current='page'] {
+		background: var(--brand);
+		color: #fff;
+		border-color: transparent;
+	}
+	.chips span {
+		font-size: 0.85em;
+		opacity: 0.7;
+	}
+	.feed {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+	}
+	.feedcard {
+		background: #fff;
+		border-radius: 20px;
+		overflow: hidden;
+		border: 1px solid rgba(43, 43, 43, 0.08);
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+	}
+	.feedcard:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 16px 36px rgba(43, 43, 43, 0.12);
+	}
+	.feedcard a {
+		display: block;
+		height: 100%;
+		text-decoration: none;
+		color: #2b2b2b;
+	}
+	.feedcard__cover {
+		display: block;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+	}
+	.feedcard__cover :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	.feedcard__body {
+		display: grid;
+		gap: 0.5em;
+		padding: 1.3em 1.4em 1.5em;
+	}
+	.feedcard__title {
+		font-family: 'Mona Sans', sans-serif;
+		font-size: 1.3em;
+		font-weight: 700;
+		line-height: 1.2;
+		color: #1a1a1a;
+	}
+	.feedcard__desc {
+		font-size: 0.92em;
+		color: #4a4a46;
+	}
+	.feedcard__meta {
+		font-size: 0.82em;
+		color: #5b5b57;
+	}
+	.empty {
+		color: #5b5b57;
+	}
+
+	@media (max-width: 900px) {
+		.featured,
+		.feed {
+			grid-template-columns: 1fr;
+		}
+		.dcard--big {
+			grid-row: auto;
+			min-height: 420px;
+		}
+	}
+</style>
