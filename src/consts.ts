@@ -148,7 +148,7 @@ export const ESCADA = [
 		preco: 'Preço a confirmar',
 		texto: 'Estratégia junto ao seu time nos três meses, com acompanhamento mensal para validar a execução.',
 		cta: 'Aplicar para a mentoria',
-		href: '/#aplicar',
+		href: `${MAIN_SITE_URL}aplicar/`,
 	},
 	{
 		kicker: 'Sistema',
@@ -156,6 +156,6 @@ export const ESCADA = [
 		preco: 'Paga à parte',
 		texto: 'Estratégia para reconstruir o sistema de crescimento. ',
 		cta: 'Aplicar para a consultoria',
-		href: '/#aplicar',
+		href: `${MAIN_SITE_URL}aplicar/`,
 	},
 ];
