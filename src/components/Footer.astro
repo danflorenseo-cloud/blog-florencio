@@ -19,6 +19,7 @@ interface Props {
 
 const { showForm = true } = Astro.props;
 const year = new Date().getFullYear();
+import IscaPrevisibilidade from './IscaPrevisibilidade.astro';
 ---
 
 <footer id="aplicar">
@@ -106,6 +107,7 @@ const year = new Date().getFullYear();
 		)}
 	</div>
 
+	<IscaPrevisibilidade variante="discreta" />
 	<div class="foot-bottom">
 		<p>&copy; {year} Danilo Florêncio. Todos os direitos reservados.</p>
 		<nav aria-label="Rodapé">

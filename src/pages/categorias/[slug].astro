@@ -4,7 +4,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { AUTHOR, CATEGORIES, contagem, getCategory } from '../../consts';
+import { AUTHOR, CATEGORIES, ISCAS, contagem, getCategory } from '../../consts';
 import { CATEGORY_IMAGES } from '../../lib/category-images';
 import { getPublishedPosts } from '../../lib/posts';
 
@@ -45,14 +45,16 @@ const cover = CATEGORY_IMAGES[slug!];
 				))}
 			</ul>
 
-			<section class="isca-cta" aria-labelledby="isca-title">
-				<div>
-					<p class="kicker">Como funciona</p>
-					<h2 id="isca-title">Receba o material de {cat.name}.</h2>
-					<p>Nome e e-mail. O material é liberado depois que o registro é confirmado.</p>
-				</div>
-				<a class="btn primary" href={`/captura/${cat.slug}/`}>Receber o material</a>
-			</section>
+			{ISCAS[cat.slug as keyof typeof ISCAS]?.url && (
+				<section class="isca-cta" aria-labelledby="isca-title">
+					<div>
+						<p class="kicker">Material gratuito</p>
+						<h2 id="isca-title">Previsibilidade de receita, em planilha, versão interativa e manual.</h2>
+						<p>Inclui a rotina semanal do decisor e um checklist de pico. Nome e e-mail; o download libera depois que o registro é confirmado.</p>
+					</div>
+					<a class="btn primary" href={`/captura/${cat.slug}/`}>Receber o material</a>
+				</section>
+			)}
 
 			<section class="feed-wrap" aria-labelledby="feed-title">
 				<h2 id="feed-title">Artigos de {cat.name}</h2>
