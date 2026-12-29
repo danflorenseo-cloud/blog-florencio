@@ -54,18 +54,8 @@ const year = new Date().getFullYear();
 				</label>
 			</div>
 
-			<fieldset class="formatos">
-				<legend>Formato de interesse</legend>
-				{FORMATOS.map((f) => (
-					<label class="chip">
-						<input type="radio" name="formato" value={f} />
-						<span>{f}</span>
-					</label>
-				))}
-			</fieldset>
-
 			<label>Quer contar mais?
-				<textarea name="obs" maxlength="400" rows="3"></textarea>
+				<textarea name="obs" maxlength="400" rows="3" required></textarea>
 			</label>
 
 			<label class="consent">
