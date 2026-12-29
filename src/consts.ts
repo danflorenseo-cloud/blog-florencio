@@ -1,17 +1,40 @@
 // Dados globais do blog. Textos marcados como "aprovação pendente" dependem de Danilo.
 
-export const SITE_TITLE = 'Florencio Consultoria | Blog';
+export const SITE_TITLE = 'Florêncio Consultoria | Blog';
 export const SITE_DESCRIPTION =
-	'Leituras de Danilo Florencio sobre aquisição, marca, retenção, LTV e previsibilidade para empresários, gestores e CMOs que já vendem.';
+	'Leituras de Danilo Florêncio sobre aquisição, marca, retenção, LTV e previsibilidade para empresários, gestores e CMOs que já vendem.';
 export const SITE_URL = 'https://blog.florencioconsultoria.com.br';
 // Site principal da consultoria.
 export const MAIN_SITE_URL = 'https://florencioconsultoria.com.br/';
 
-// Aprovação pendente: nome, cargo e assinatura final.
 export const AUTHOR = {
-	name: 'Danilo Florencio',
+	name: 'Danilo Florêncio',
 	role: 'Consultor de marketing',
 };
+
+// Singular e plural de contagens: contagem(1, 'artigo', 'artigos') -> "1 artigo".
+export function contagem(n: number, singular: string, plural: string) {
+	return `${n} ${n === 1 ? singular : plural}`;
+}
+
+// Datas sempre em português do Brasil, sem depender do idioma do ambiente.
+const MESES = [
+	'janeiro',
+	'fevereiro',
+	'março',
+	'abril',
+	'maio',
+	'junho',
+	'julho',
+	'agosto',
+	'setembro',
+	'outubro',
+	'novembro',
+	'dezembro',
+];
+export function dataPt(date: Date) {
+	return `${date.getUTCDate()} de ${MESES[date.getUTCMonth()]} de ${date.getUTCFullYear()}`;
+}
 
 export const CATEGORIES = [
 	{
@@ -55,18 +78,32 @@ export function getCategory(slug: string) {
 	return CATEGORIES.find((c) => c.slug === slug);
 }
 
+// Isca de captura por categoria. `url` fica vazia até o material e o link de entrega serem enviados.
+export const ISCAS: Record<string, { titulo: string; url: string }> = {
+	'caixa-e-base': { titulo: 'Material de Caixa e Base', url: '' },
+	'preco-sem-desconto': { titulo: 'Material de Preço sem Desconto', url: '' },
+	'marca-que-fica': { titulo: 'Material de Marca que Fica na Cabeça', url: '' },
+	previsibilidade: { titulo: 'Material de Previsibilidade', url: '' },
+	'depois-da-primeira-compra': { titulo: 'Material de Depois da Primeira Compra', url: '' },
+	'bastidor-de-decisao': { titulo: 'Material de Bastidor de Decisão', url: '' },
+};
+
 // Mesmo destino do formulário do site principal (planilha Google Apps Script).
 export const FORM_ENDPOINT =
 	'https://script.google.com/macros/s/AKfycbzBxxP6kjnqQjultNxoPPI1MVOgwrS1dXdYEDYk0efkH2AJhKtJhyJ846BoOPGN8mEY/exec';
-// WhatsApp de atendimento, o mesmo do site principal.
+// WhatsApp de atendimento.
 export const WHATSAPP_NUMBER = '5511940713206';
+export const WHATSAPP_DISPLAY = '(11) 94071-3206';
+export const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@FlorencioConsultoria';
 
+// Formatos de interesse, iguais aos do site principal.
 export const FORMATOS = [
-	'Programa Arquitetura de Growth',
-	'Auditoria de Tráfego',
-	'Arquitetura de CRM',
-	'Estratégia de Conteúdo',
-	'Entidade de Marca e SEO',
+	'Kit Base Fiel',
+	'Curso gravado Base Fiel',
+	'Diagnóstico Base Fiel',
+	'Mentoria Base Fiel para Donos',
+	'Consultoria Base Fiel',
+	'Repasse SEOK',
 	'Ainda não sei',
 ];
 export const FATURAMENTO = [
@@ -83,11 +120,64 @@ export const INVESTIMENTO = [
 	'R$ 20-50 mil',
 	'Acima de R$ 50 mil',
 ];
+// Gargalos pelos pilares do método.
 export const GARGALOS = [
-	'Não sei qual canal dá retorno',
-	'Muitos leads, poucas vendas',
-	'Poucos leads',
-	'CAC alto',
-	'Time comercial sem processo',
-	'Outro',
+	'Diferenciação e comparação por preço',
+	'Cliente que compra uma vez e some',
+	'Falta de previsibilidade',
+	'Custo de aquisição subindo',
+	'Execução sem prioridade',
+];
+
+// Escada de ofertas, na mesma ordem do site principal.
+// Sem link de compra: Kit e curso ficam na lista de espera; os demais pedem aplicação.
+export const ESCADA = [
+	{
+		kicker: 'Entrada',
+		nome: 'Kit Base Fiel',
+		preco: 'R$ 97',
+		texto: 'Material para medir LTV, custo de aquisição e base.',
+		cta: 'Entrar na lista de espera',
+		href: '/captura/caixa-e-base/?formato=Kit%20Base%20Fiel',
+	},
+	{
+		kicker: 'Entrada',
+		nome: 'Curso gravado Base Fiel',
+		preco: 'Preço a confirmar',
+		texto: 'Curso gravado em etapas, com ferramentas e suporte limitado, sem live e sem encontro.',
+		cta: 'Entrar na lista de espera',
+		href: '/captura/caixa-e-base/?formato=Curso%20gravado%20Base%20Fiel',
+	},
+	{
+		kicker: 'Porta seletiva',
+		nome: 'Diagnóstico Base Fiel',
+		preco: 'R$ 497',
+		texto: 'Sessão individual com mapa de gargalos e prioridades de 30, 60 e 90 dias.',
+		cta: 'Aplicar para o diagnóstico',
+		href: '/#aplicar',
+	},
+	{
+		kicker: 'Direção',
+		nome: 'Mentoria de três meses',
+		preco: 'Preço a confirmar',
+		texto: 'Estratégia junto ao seu time nos três meses, com acompanhamento mensal para validar a execução.',
+		cta: 'Aplicar para a mentoria',
+		href: '/#aplicar',
+	},
+	{
+		kicker: 'Sistema',
+		nome: 'Consultoria Base Fiel',
+		preco: 'Paga à parte',
+		texto: 'Estratégia para reconstruir o sistema de crescimento. Pode ser dividida com a SEOK.',
+		cta: 'Aplicar para a consultoria',
+		href: '/#aplicar',
+	},
+	{
+		kicker: 'Repasse',
+		nome: 'Repasse SEOK',
+		preco: 'Sessão estratégica',
+		texto: 'Se a empresa precisar de máquina de execução, levanto a mão para a assessoria da SEOK, em contrato próprio.',
+		cta: 'Aplicar para o repasse',
+		href: '/#aplicar',
+	},
 ];

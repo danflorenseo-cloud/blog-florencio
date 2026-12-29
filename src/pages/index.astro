@@ -4,7 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { CATEGORIES, SITE_DESCRIPTION, SITE_TITLE, getCategory } from '../consts';
+import { CATEGORIES, ESCADA, SITE_DESCRIPTION, SITE_TITLE, getCategory } from '../consts';
 import { getPublishedPosts } from '../lib/posts';
 import danilo from '../assets/danilo-sentado.png';
 import { CATEGORY_IMAGES } from '../lib/category-images';
@@ -23,19 +23,19 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 			<section class="hero">
 				<div class="hero-text">
 					<p class="label">Para empresários, gestores e CMOs</p>
-					<h1>Crescer sem depender de anúncio caro, desconto e <span class="grad">cliente novo</span> todo mês.</h1>
+					<h1>Tráfego é só ferramenta. Empresa previsível se constrói com <span class="grad">cliente fiel</span>.</h1>
 					<p class="lede">
-						Leituras de Danilo Florencio sobre aquisição, marca, retenção, LTV e previsibilidade para
-						empresas que já vendem e querem construir base fiel.
+						Ajudo donos de wellness, saúde e serviços a construir LTV, branding e previsibilidade, para o cliente
+						voltar e o custo de conquistar cliente novo cair.
 					</p>
 					<p class="actions">
-						<a class="btn primary" href="/blog/">Ler os artigos</a>
-						<a class="btn ghost" href="/sobre/">Conhecer Danilo</a>
+						<a class="btn primary" href="/#aplicar">Aplicar para o diagnóstico</a>
+						<a class="btn ghost" href="#escada">Ver a escada completa</a>
 					</p>
 					<p class="proof">Sem número, logo ou depoimento sem comprovação e permissão.</p>
 				</div>
 				<figure class="hero-photo">
-					<Image src={danilo} width={640} height={800} alt="Danilo Florencio sentado em escritório" loading="eager" />
+					<Image src={danilo} width={640} height={800} alt="Danilo Florêncio sentado em escritório" loading="eager" />
 				</figure>
 			</section>
 
@@ -80,7 +80,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 				<h2 id="latest-title">Últimos artigos</h2>
 				{
 					posts.length === 0 ? (
-						<p class="empty">Os primeiros artigos estão em revisão e entram aqui quando aprovados.</p>
+						<p class="empty">Nenhum artigo publicado ainda.</p>
 					) : (
 						<ul class="posts">
 							{posts.map((post) => {
@@ -99,24 +99,24 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 				}
 			</section>
 
-			<section class="next" aria-labelledby="next-title" data-reveal>
-				<p class="kicker light">Próximo passo</p>
-				<h2 id="next-title">Escolha o tamanho da conversa</h2>
+			<section class="next" id="escada" aria-labelledby="next-title" data-reveal>
+				<p class="kicker light">Escada de ofertas</p>
+				<h2 id="next-title">Um degrau para cada momento.</h2>
+				<p class="next-lede">
+					Você não precisa começar pela consultoria. Comece pelo degrau que resolve o problema que você tem hoje.
+				</p>
 				<ol>
-					<li>
-						<strong>Quero enxergar meu número.</strong>
-						<span>Kit Base Fiel</span>
-						<span class="soon">Em breve</span>
-					</li>
-					<li>
-						<strong>Quero leitura da minha empresa.</strong>
-						<span>Diagnóstico Base Fiel</span>
-						<span class="soon">Em breve</span>
-					</li>
-					<li>
-						<strong>Quero construir com acompanhamento.</strong>
-						<a href="/sobre/#contato">Conversar sobre o caminho certo</a>
-					</li>
+					{
+						ESCADA.map((d) => (
+							<li>
+								<span class="kicker light">{d.kicker}</span>
+								<strong>{d.nome}</strong>
+								<span class="price">{d.preco}</span>
+								<span>{d.texto}</span>
+								<a class="step-cta" href={d.href}>{d.cta} →</a>
+							</li>
+						))
+					}
 				</ol>
 			</section>
 		</main>
@@ -521,15 +521,40 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
-	.soon {
-		font-style: italic;
-		opacity: 0.8;
+	.next-lede {
+		max-width: 40em;
+		margin: -0.4em 0 1.6em;
+		color: #e9c9cc;
+	}
+	.next .price {
+		font-size: 1.25em;
+		font-weight: 700;
+		color: #fff;
+	}
+	.next .step-cta {
+		margin-top: auto;
+		padding-top: 0.6em;
+		color: #fff;
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.next li .kicker {
+		margin: 0;
 	}
 
 	@media (max-width: 860px) {
 		.hero,
 		.thesis {
 			grid-template-columns: 1fr;
+		}
+		/* No celular, o topo fica dentro da tela: sem margem negativa que corta o texto. */
+		.hero {
+			margin: 0;
+			padding: 2em 1.25em 0;
+		}
+		.hero-text {
+			padding: 1em 0 2em;
 		}
 		.hero-photo {
 			order: -1;

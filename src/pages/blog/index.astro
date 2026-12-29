@@ -18,13 +18,13 @@ const coverFor = (category: string) => CATEGORY_IMAGES[category];
 <!doctype html>
 <html lang="pt-BR">
 	<head>
-		<BaseHead title="Artigos | Florencio Consultoria" description="Artigos sobre aquisição, marca, retenção e previsibilidade para quem decide." />
+		<BaseHead title="Artigos | Florêncio Consultoria" description="Artigos sobre aquisição, marca, retenção e previsibilidade para quem decide." />
 	</head>
 	<body>
 		<Header />
 		<main>
 			<section class="intro" data-reveal>
-				<p class="label">Blog Florencio</p>
+				<p class="label">Blog Florêncio</p>
 				<h1>Artigos que pensam a <span class="grad">decisão</span> da empresa.</h1>
 				<p class="lede">Para dono, gestor e CMO. Tráfego entra como ferramenta, nunca como assunto principal.</p>
 			</section>
@@ -78,7 +78,7 @@ const coverFor = (category: string) => CATEGORY_IMAGES[category];
 
 				{
 					posts.length === 0 ? (
-						<p class="empty">Os primeiros artigos estão em revisão e entram aqui quando aprovados.</p>
+						<p class="empty">Nenhum artigo publicado ainda.</p>
 					) : (
 						<ul id="list" class="feed">
 							{posts.map((post) => (

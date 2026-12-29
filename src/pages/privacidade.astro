@@ -2,13 +2,16 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { AUTHOR, SITE_URL } from '../consts';
+import { AUTHOR, SITE_URL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, dataPt } from '../consts';
+
+// Data da última revisão desta política.
+const UPDATED = new Date('2026-12-29T00:00:00Z');
 ---
 
 <!doctype html>
 <html lang="pt-BR">
 	<head>
-		<BaseHead title="Política de Privacidade e Termos de Uso | Florencio Consultoria" description="Como tratamos seus dados pessoais e as condições de uso deste blog e do formulário de aplicação." />
+		<BaseHead title="Política de Privacidade e Termos de Uso | Florêncio Consultoria" description="Como tratamos seus dados pessoais e as condições de uso deste blog e do formulário de aplicação." />
 	</head>
 	<body>
 		<Header />
@@ -27,24 +30,31 @@ import { AUTHOR, SITE_URL } from '../consts';
 					linha com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
 				</p>
 
+				<p>Última atualização: {dataPt(UPDATED)}.</p>
+
 				<h3>Dados coletados</h3>
 				<p>
-					O formulário de aplicação coleta: nome, empresa, cargo, site ou Instagram da empresa, WhatsApp,
-					segmento, faixa de faturamento, faixa de investimento em mídia paga, principal gargalo e observações
-					opcionais. Não coletamos dados sensíveis.
+					O formulário de aplicação coleta: nome, cargo, empresa, site ou Instagram, WhatsApp, segmento, faixa de
+					faturamento, faixa de investimento em mídia paga, principal gargalo, formato de interesse e observações
+					opcionais.
+				</p>
+				<p>
+					A captura para receber o material de cada categoria coleta: nome, e-mail, cargo e segmento de atuação,
+					além do seu consentimento. Não coletamos dados sensíveis.
 				</p>
 
 				<h3>Finalidade</h3>
 				<p>
-					Os dados são usados exclusivamente para analisar a sua aplicação e entrar em contato sobre os serviços de
-					consultoria, mentoria e implementação.
+					Os dados são usados exclusivamente para analisar a sua aplicação, enviar o material solicitado e entrar em
+					contato sobre os serviços de consultoria, mentoria e implementação.
 				</p>
 
-				<h3>Como os dados são armazenados e tratados</h3>
+				<h3>Como os dados trafegam</h3>
 				<p>
-					Ao enviar o formulário, as respostas são registradas em uma planilha do Google, por meio de um script do
-					Google Apps Script. Esse armazenamento está sujeito às políticas do Google. Quando você fala conosco pelo
-					WhatsApp, o tratamento também segue as políticas dessa plataforma.
+					Ao enviar um formulário, as informações preenchidas são enviadas para registro em uma planilha Google e
+					também montadas em uma mensagem para o WhatsApp do atendimento. O armazenamento e o tratamento desses dados
+					na planilha são realizados por meio do Google Apps Script e estão sujeitos às políticas do Google. O
+					tratamento no WhatsApp está sujeito às políticas dessa plataforma.
 				</p>
 
 				<h3>Parâmetros de campanha</h3>
@@ -73,7 +83,12 @@ import { AUTHOR, SITE_URL } from '../consts';
 				<h3>Seus direitos</h3>
 				<p>
 					Você pode pedir confirmação do tratamento, acesso, correção, anonimização, exclusão e a revogação do
-					consentimento. Para isso, fale conosco pelo WhatsApp informado no site.
+					consentimento, conforme a LGPD (Lei nº 13.709/2018).
+				</p>
+				<h3>Contato</h3>
+				<p>
+					Para exercer seus direitos, fale conosco pelo WhatsApp{' '}
+					<a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a>.
 				</p>
 			</section>
 
@@ -115,7 +130,7 @@ import { AUTHOR, SITE_URL } from '../consts';
 				<p>Estes termos podem ser atualizados. A versão em vigor é sempre a publicada nesta página.</p>
 			</section>
 		</main>
-		<Footer />
+		<Footer showForm={false} />
 	</body>
 </html>
 

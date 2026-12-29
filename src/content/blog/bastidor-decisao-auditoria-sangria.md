@@ -8,7 +8,6 @@ heroImage: '../../assets/strategy-session.png'
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---
-## Resumo executivo
 
 Quando uma empresa diz que o marketing não está funcionando, a frase costuma esconder vários problemas diferentes. Às vezes o anúncio atrai a pessoa errada. Às vezes a página promete uma coisa e o atendimento entrega outra. Às vezes o WhatsApp demora, perde contexto e deixa a conversa morrer. Às vezes a venda fecha com desconto que destrói a margem. Às vezes o pós-venda abandona o cliente e a base, que poderia recomprar e indicar, fica esquecida. Este artigo abre o bastidor de uma auditoria da sangria, sem expor nenhum cliente, e mostra a ordem de prioridade que um gestor deveria exigir antes de aprovar mais verba.
 
@@ -83,7 +82,6 @@ A tese da Base Fiel aparece aqui de forma prática. Tráfego é ferramenta. Empr
 - Nossa base tem histórico confiável de compra, recompra, indicação e silêncio?
 - Se só pudermos corrigir uma etapa neste mês, qual correção estanca a maior sangria de caixa?
 
-## Chamada para o próximo passo
 
 Se você reconheceu vazamentos em mais de uma etapa e não sabe qual correção vem primeiro, o próximo passo é o Diagnóstico Base Fiel. Ele funciona como um mapa da verdade da sua empresa: leitura individual do percurso entre anúncio, página, WhatsApp, venda, pós-venda e base, com auditoria da sangria, prioridades claras e ordem de execução para os próximos passos. O investimento é de R$ 497.
 

@@ -8,7 +8,6 @@ heroImage: '../../assets/growth-team-dashboard.png'
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---
-## Resumo executivo
 
 Pico de venda não deveria ser um evento de desespero. Ele deveria ser uma parte prevista do calendário comercial, com oferta preparada, base aquecida, margem protegida e capacidade operacional dimensionada. Quando a empresa trata uma data forte como surpresa, ela costuma pagar mais caro pela atenção, concede desconto sem critério e sobrecarrega a equipe. O faturamento pode até subir. O caixa e a margem nem sempre acompanham.
 
@@ -102,7 +101,6 @@ Leve para a reunião quatro decisões. Defina os próximos picos e o papel de ca
 - Quais custos de mídia, estoque, equipe e suporte precisam ser reservados em caixa antes do pico?
 - Quem revisa caixa, margem, base e capacidade toda semana, e quais decisões ficam registradas?
 
-## Chamada de oferta
 
 Se a sua empresa depende de datas fortes, desconto agressivo e mídia cara para fechar o mês, o problema pode estar no planejamento, na base, na oferta ou na capacidade de entrega. O Diagnóstico Base Fiel mapeia esses pontos com leitura de caixa, margem, aquisição e relacionamento. Para quem precisa começar pela organização prática, o Kit Base Fiel reúne ferramentas de decisão para estruturar a rotina e preparar os próximos movimentos sem promessa de resultado.
 

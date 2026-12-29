@@ -8,7 +8,6 @@ heroImage: '../../assets/executive-vision.png'
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---
-## Resumo executivo
 
 O cliente compara preço quando não consegue enxergar uma diferença que importe para ele. Nesse momento, o desconto parece resolver a venda, mas ele costuma cobrar a conta na margem, na percepção de valor e no comportamento futuro da base. Diferenciação não é frase bonita no site. É um motivo claro, específico e provado para escolher a sua empresa, construído com público certo, problema bem nomeado, método próprio, experiência coerente e marca lembrada. Tráfego é ferramenta. Quem sustenta preço é a combinação de diferenciação, LTV, branding e previsibilidade trabalhando a favor do caixa.
 

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { AUTHOR } from '../consts';
+import { AUTHOR, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../consts';
 import danilo from '../assets/danilo-sentado.png';
 import avatar from '../assets/avatar-danilo.jpg';
 
@@ -20,7 +20,7 @@ const beliefs = [
 <!doctype html>
 <html lang="pt-BR">
 	<head>
-		<BaseHead title="Sobre | Florencio Consultoria" description="Quem escreve o blog e qual tese orienta os artigos." />
+		<BaseHead title="Sobre | Florêncio Consultoria" description="Quem escreve o blog e qual tese orienta os artigos." />
 	</head>
 	<body>
 		<Header />
@@ -36,7 +36,7 @@ const beliefs = [
 					<p class="role">{AUTHOR.role}</p>
 				</div>
 				<figure class="hero-photo">
-					<Image src={danilo} width={800} height={1000} alt="Danilo Florencio sentado em escritório" loading="eager" />
+					<Image src={danilo} width={800} height={1000} alt="Danilo Florêncio sentado em escritório" loading="eager" />
 				</figure>
 			</section>
 
@@ -65,7 +65,7 @@ const beliefs = [
 						<p class="kicker">Quem escreve</p>
 						<h2>{AUTHOR.name}</h2>
 						<p>
-							Danilo Florencio é consultor de marketing e Head de Performance. Escreve para empresários, gestores e
+							Danilo Florêncio é consultor de marketing e Head de Performance. Escreve para empresários, gestores e
 							CMOs. Credenciais e trajetória completa serão publicadas somente com confirmação e permissão.
 						</p>
 					</div>
@@ -75,7 +75,10 @@ const beliefs = [
 			<section class="contact" id="contato" aria-labelledby="contact-title" data-reveal>
 				<p class="kicker">Contato</p>
 				<h2 id="contact-title">Conversa sobre o caminho certo.</h2>
-				<p>Preencha o formulário de aplicação no rodapé ou fale pelo WhatsApp do site principal.</p>
+				<p>
+					Preencha a aplicação <a href="/#aplicar">no fim desta página</a> ou fale pelo WhatsApp{' '}
+					<a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a>.
+				</p>
 			</section>
 		</main>
 		<Footer />

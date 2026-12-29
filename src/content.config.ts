@@ -16,6 +16,10 @@ const blog = defineCollection({
 			heroImage: z.optional(image()),
 			// ID do YouTube do episódio, quando existir.
 			video: z.string().optional(),
+			// Capítulos clicáveis do vídeo: tempo "02:30" ou "1:02:30" e título.
+			chapters: z.array(z.object({ time: z.string(), title: z.string() })).optional(),
+			// Transcrição editada, em parágrafos separados por linha em branco.
+			transcript: z.string().optional(),
 			// Rascunhos aparecem só no modo de desenvolvimento.
 			draft: z.boolean().default(false),
 		}),

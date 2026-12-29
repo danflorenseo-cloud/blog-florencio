@@ -4,7 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { AUTHOR, getCategory } from '../consts';
+import { AUTHOR, ISCAS, getCategory } from '../consts';
 import { CATEGORY_IMAGES } from '../lib/category-images';
 
 interface Related {
@@ -15,6 +15,11 @@ interface Related {
 	pubDate: Date;
 }
 
+interface Chapter {
+	time: string;
+	title: string;
+}
+
 interface Props {
 	title: string;
 	description: string;
@@ -23,22 +28,43 @@ interface Props {
 	updatedDate?: Date;
 	heroImage?: ImageMetadata;
 	video?: string;
+	chapters?: Chapter[];
+	transcript?: string;
 	noindex?: boolean;
 	related?: Related[];
 }
 
-const { title, description, category, pubDate, updatedDate, heroImage, video, noindex, related = [] } =
-	Astro.props;
+const {
+	title,
+	description,
+	category,
+	pubDate,
+	updatedDate,
+	heroImage,
+	video,
+	chapters = [],
+	transcript,
+	noindex,
+	related = [],
+} = Astro.props;
 const cat = getCategory(category);
 // Sem capa própria, o artigo usa a imagem da categoria.
 const hero = heroImage ?? CATEGORY_IMAGES[category];
 const readMinutes = 6;
+const isca = ISCAS[category];
+// "1:02:30" ou "02:30" viram segundos, usados para pular no vídeo.
+const toSeconds = (t: string) =>
+	t
+		.split(':')
+		.map(Number)
+		.reduce((total, part) => total * 60 + part, 0);
+const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
 
 <!doctype html>
 <html lang="pt-BR">
 	<head>
-		<BaseHead title={`${title} | Florencio Consultoria`} description={description} noindex={noindex} />
+		<BaseHead title={`${title} | Florêncio Consultoria`} description={description} noindex={noindex} />
 	</head>
 	<body class="paper">
 		<Header />
@@ -63,15 +89,29 @@ const readMinutes = 6;
 				)}
 
 				{video && (
-					<figure class="video">
-						<iframe
-							src={`https://www.youtube-nocookie.com/embed/${video}`}
-							title={`Vídeo: ${title}`}
-							loading="lazy"
-							allow="accelerometer; encrypted-media; picture-in-picture"
-							allowfullscreen
-						></iframe>
-					</figure>
+					<div class="video-block">
+						<figure class="video" data-video={video} data-title={title}>
+							{/* Leve: o player só carrega depois do clique. */}
+							<button type="button" class="yt-poster" aria-label={`Reproduzir vídeo: ${title}`}>
+								<img src={`https://i.ytimg.com/vi/${video}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
+								<span class="yt-play" aria-hidden="true">▶</span>
+							</button>
+						</figure>
+						{chapters.length > 0 && (
+							<section class="chapters" aria-labelledby="chapters-title">
+								<h2 id="chapters-title">Capítulos</h2>
+								<ol>
+									{chapters.map((c) => (
+										<li>
+											<button type="button" class="chapter" data-seconds={toSeconds(c.time)}>
+												<span class="time">{c.time}</span> {c.title}
+											</button>
+										</li>
+									))}
+								</ol>
+							</section>
+						)}
+					</div>
 				)}
 
 				<div class="layout">
@@ -95,14 +135,28 @@ const readMinutes = 6;
 							<slot />
 						</div>
 
+						{
+							transcriptParagraphs.length > 0 && (
+								<details class="transcript">
+									<summary>Transcrição do vídeo</summary>
+									<div class="transcript-body">
+										{transcriptParagraphs.map((p) => (
+											<p>{p}</p>
+										))}
+									</div>
+								</details>
+							)
+						}
+
 						<section class="cta" aria-labelledby="cta-title">
 							<p class="rail-label">Próximo passo</p>
 							<h2 id="cta-title">Quer ver isso aplicado à sua empresa?</h2>
-							<p>O Diagnóstico Base Fiel mostra onde o dinheiro escapa e por onde começar. Em preparação.</p>
+							<p>O Diagnóstico Base Fiel mostra onde o dinheiro escapa e por onde começar. R$ 497, com sessão individual e mapa por escrito.</p>
 							<p class="cta-actions">
-								<a class="btn primary" href="/sobre/#contato">Conversar sobre o caminho</a>
-								<a class="btn ghost" href={`/categorias/${cat?.slug ?? ''}/`}>Mais sobre {cat?.name}</a>
+								<a class="btn primary" href="/#aplicar">Aplicar para o diagnóstico</a>
+								{isca && <a class="btn ghost" href={`/captura/${cat?.slug ?? ''}/`}>Receber o material de {cat?.name}</a>}
 							</p>
+							<p class="cta-more"><a href={`/categorias/${cat?.slug ?? ''}/`}>Mais sobre {cat?.name}</a></p>
 						</section>
 
 						{related.length > 0 && (
@@ -141,6 +195,35 @@ const readMinutes = 6;
 				toc?.appendChild(li);
 			});
 			if (heads.length === 0) document.querySelector('.rail')?.setAttribute('hidden', '');
+
+			// Vídeo leve: o player do YouTube só é carregado depois do clique.
+			const figure = document.querySelector<HTMLElement>('.video[data-video]');
+			if (figure) {
+				const id = figure.dataset.video ?? '';
+				const title = figure.dataset.title ?? '';
+				const embed = (seconds = 0) => {
+					const current = figure.querySelector('iframe');
+					const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${seconds}`;
+					if (current) {
+						current.src = src;
+						return;
+					}
+					figure.querySelector('.yt-poster')?.remove();
+					const iframe = document.createElement('iframe');
+					iframe.src = src;
+					iframe.title = `Vídeo: ${title}`;
+					iframe.allow = 'accelerometer; encrypted-media; picture-in-picture; autoplay';
+					iframe.allowFullscreen = true;
+					figure.appendChild(iframe);
+				};
+				figure.querySelector('.yt-poster')?.addEventListener('click', () => embed(0));
+				document.querySelectorAll<HTMLButtonElement>('.chapter').forEach((b) =>
+					b.addEventListener('click', () => {
+						embed(Number(b.dataset.seconds ?? 0));
+						figure.scrollIntoView({ behavior: 'smooth', block: 'center' });
+					}),
+				);
+			}
 
 			// Copiar link
 			const btn = document.getElementById('copy-link');
@@ -286,11 +369,129 @@ const readMinutes = 6;
 		margin: 2em 0 0;
 		aspect-ratio: 16 / 9;
 	}
+	.video {
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--r-card);
+		background: #0f0f10;
+	}
 	.video iframe {
 		width: 100%;
 		height: 100%;
 		border: 0;
 		border-radius: var(--r-card);
+		display: block;
+	}
+	.yt-poster {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		cursor: pointer;
+		background: #0f0f10;
+	}
+	.yt-poster img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		filter: grayscale(100%) contrast(1.05);
+		transition: filter 0.2s ease;
+	}
+	.yt-poster:hover img,
+	.yt-poster:focus-visible img {
+		filter: none;
+	}
+	.yt-poster:focus-visible {
+		outline: 3px solid #e8a0a8;
+		outline-offset: -3px;
+	}
+	.yt-play {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 76px;
+		height: 76px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		background: var(--brand);
+		color: #fff;
+		font-size: 1.6em;
+		padding-left: 0.12em;
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+	}
+	.video-block {
+		margin: 2em 0 0;
+	}
+	.video-block .video {
+		aspect-ratio: 16 / 9;
+	}
+	.chapters {
+		margin-top: 1.2em;
+	}
+	.chapters h2 {
+		font-size: 0.75em;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: #5b5b57;
+		margin: 0 0 0.6em;
+	}
+	.chapters ol {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 6px;
+	}
+	.chapter {
+		width: 100%;
+		text-align: left;
+		font: inherit;
+		font-size: 0.95em;
+		padding: 0.6em 0.9em;
+		border-radius: var(--r-ctrl);
+		border: 1px solid rgba(43, 43, 43, 0.12);
+		background: #ffffff;
+		color: #2b2b2b;
+		cursor: pointer;
+	}
+	.chapter:hover,
+	.chapter:focus-visible {
+		border-color: #b13a48;
+		outline: none;
+	}
+	.chapter .time {
+		font-weight: 700;
+		color: #5c1a21;
+		font-variant-numeric: tabular-nums;
+		margin-right: 0.4em;
+	}
+	.transcript {
+		margin-top: 2.5em;
+		border-top: 1px solid rgba(43, 43, 43, 0.12);
+		padding-top: 1em;
+	}
+	.transcript summary {
+		cursor: pointer;
+		font-weight: 700;
+		color: #5c1a21;
+	}
+	.transcript-body {
+		margin-top: 1em;
+		color: #2b2b2b;
+	}
+	.cta-more {
+		margin: 1em 0 0 !important;
+		font-size: 0.92em;
+	}
+	.cta-more a {
+		color: #f4f3ee !important;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.layout {

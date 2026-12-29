@@ -1,0 +1,217 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { CATEGORIES, YOUTUBE_CHANNEL_URL, contagem, getCategory } from '../consts';
+import { VIDEOS } from '../lib/youtube';
+
+// Agrupa pela decisão: só aparecem as categorias que já têm vídeo.
+const grupos = CATEGORIES.map((c) => ({
+	cat: c,
+	videos: VIDEOS.filter((v) => v.categoria === c.slug),
+})).filter((g) => g.videos.length > 0);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title="YouTube | Florêncio Consultoria" description="Biblioteca de vídeos do YouTube organizada pela decisão que cada um ajuda a tomar." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<p class="label">YouTube</p>
+				<h1>Biblioteca para <span class="grad">decidir</span>, não para maratonar.</h1>
+				<p class="lede">Escolha pela decisão que você precisa tomar. Cada vídeo aponta para a categoria do blog que aprofunda o assunto.</p>
+				<p class="actions">
+					<a class="btn ghost" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">Abrir o canal no YouTube</a>
+				</p>
+			</section>
+
+			<ul class="chips" aria-label="Decisões">
+				{CATEGORIES.map((c) => (
+					<li><a href={`#${c.slug}`}>{c.name}</a></li>
+				))}
+			</ul>
+
+			{
+				grupos.length === 0 ? (
+					<section class="empty-box">
+						<p>Os vídeos aparecem aqui por decisão, assim que forem publicados.</p>
+						<p>Enquanto isso, leia os <a href="/blog/">artigos</a> ou escolha uma <a href="/categorias/">categoria</a>.</p>
+					</section>
+				) : (
+					grupos.map((g) => (
+						<section class="group" id={g.cat.slug} aria-labelledby={`t-${g.cat.slug}`}>
+							<h2 id={`t-${g.cat.slug}`}>{g.cat.name}</h2>
+							<p class="group-q">{g.cat.question}</p>
+							<p class="count">{contagem(g.videos.length, 'vídeo', 'vídeos')}</p>
+							<ul class="videos">
+								{g.videos.map((v) => {
+									const cat = getCategory(v.categoria);
+									return (
+										<li>
+											<a href={`/categorias/${cat?.slug}/`} class="card">
+												<img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
+												<span class="t">{v.titulo}</span>
+												{v.descricao && <span class="d">{v.descricao}</span>}
+												<span class="go">Ler o artigo de {cat?.name} →</span>
+											</a>
+										</li>
+									);
+								})}
+							</ul>
+						</section>
+					))
+				)
+			}
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		--gutter: max(1.25em, calc(50vw - 720px + 1.25em));
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 3em 1.25em 0;
+	}
+	.label {
+		font-size: 0.8em;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-weight: 700;
+		color: #e8a0a8;
+		margin: 0 0 0.6em;
+	}
+	h1 {
+		font-size: clamp(2.2em, 4.6vw, 3.3em);
+		line-height: 1.05;
+		margin: 0 0 0.4em;
+	}
+	.grad {
+		background: linear-gradient(100deg, #b13a48 0%, #b13a48 55%, #8a2c36 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+	.lede {
+		color: #c9c7bf;
+		max-width: 38em;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
+		padding: 0 1.5em;
+		border-radius: var(--r-ctrl);
+		text-decoration: none;
+		font-weight: 700;
+		border: 1px solid rgba(244, 243, 238, 0.35);
+		color: #f4f3ee;
+	}
+	.actions {
+		margin: 1.5em 0 0;
+	}
+	.chips {
+		list-style: none;
+		padding: 0;
+		margin: 2.5em 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.chips a {
+		display: inline-block;
+		padding: 0.55em 1em;
+		border-radius: 999px;
+		border: 1px solid rgba(244, 243, 238, 0.18);
+		color: #f4f3ee;
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.chips a:hover {
+		border-color: #b13a48;
+	}
+	.empty-box {
+		margin-top: 2.5em;
+		padding: 2em;
+		border-radius: 24px;
+		background: #17171a;
+		border: 1px solid rgba(244, 243, 238, 0.08);
+		color: #c9c7bf;
+	}
+	.empty-box a {
+		color: #e8a0a8;
+	}
+	.group {
+		margin-top: 3em;
+	}
+	.group h2 {
+		font-size: 1.9em;
+		margin: 0 0 0.2em;
+	}
+	.group-q,
+	.count {
+		color: #9d9b93;
+		margin: 0 0 1em;
+	}
+	.count {
+		font-size: 0.9em;
+	}
+	.videos {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4em;
+		height: 100%;
+		border-radius: var(--r-card);
+		background: #17171a;
+		border: 1px solid rgba(244, 243, 238, 0.08);
+		overflow: hidden;
+		color: #f4f3ee;
+		text-decoration: none;
+	}
+	.card img {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		filter: grayscale(100%) contrast(1.05);
+		display: block;
+	}
+	.card:hover img {
+		filter: none;
+	}
+	.card .t {
+		font-weight: 700;
+		padding: 0 1em;
+		line-height: 1.25;
+	}
+	.card .d {
+		padding: 0 1em;
+		color: #b5b3ab;
+		font-size: 0.92em;
+	}
+	.card .go {
+		margin-top: auto;
+		padding: 0.8em 1em 1em;
+		color: #e8a0a8;
+		font-size: 0.88em;
+		font-weight: 700;
+	}
+
+	@media (max-width: 860px) {
+		.videos {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

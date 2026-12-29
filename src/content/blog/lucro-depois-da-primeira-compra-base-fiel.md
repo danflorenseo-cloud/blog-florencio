@@ -8,7 +8,6 @@ heroImage: '../../assets/team-strategy-2.png'
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---
-## Resumo executivo
 
 Muitas empresas avaliam o marketing apenas pelo custo para conquistar um cliente novo. Essa leitura é curta. Quando a primeira compra apenas cobre mídia, comissão, imposto, operação e entrega, o lucro real depende do que acontece depois. Cliente que volta compra com menos custo de aquisição. Cliente que indica traz receita sem exigir o mesmo investimento em anúncio. Cliente esquecido, ao contrário, obriga a empresa a pagar de novo para conquistar alguém que já confiou nela uma vez. Este artigo mostra como enxergar a base como ativo, como organizar uma reativação respeitosa em sete dias e quais perguntas um gestor deve levar para a próxima reunião antes de aumentar verba de aquisição.
 
@@ -77,8 +76,7 @@ Para a próxima reunião, a pergunta não deveria ser apenas quanto investir par
 - Quem é o dono do pós-venda e da rotina mensal de leitura da base?
 - Antes de aumentar verba de aquisição, qual vazamento de recompra precisamos fechar primeiro?
 
-## Chamada para o próximo passo
 
-Se a sua empresa já tem clientes, mas não sabe quanto eles valem ao longo da relação, o primeiro passo é enxergar o número. O Kit Base Fiel, por R$ 97, reúne ferramentas para calcular valor do cliente e custo de aquisição, organizar a reativação da base em sete dias, usar mensagens de retomada e implantar a rotina com checklist. Ele foi desenhado para o gestor que quer começar pela própria conta, com material direto e sem depender de reunião para dar o primeiro passo.
+Se a sua empresa já tem clientes, mas não sabe quanto eles valem ao longo da relação, o primeiro passo é enxergar o número. O Kit Base Fiel, de R$ 97 e em lista de espera, reúne ferramentas para calcular valor do cliente e custo de aquisição, organizar a reativação da base em sete dias, usar mensagens de retomada e implantar a rotina com checklist. Ele foi desenhado para o gestor que quer começar pela própria conta, com material direto e sem depender de reunião para dar o primeiro passo.
 
 Depois de enxergar o número, algumas empresas percebem que o problema não está só na base. Está na oferta, no preço, na página, no atendimento ou na ordem das prioridades. Nesse caso, o Diagnóstico Base Fiel, por R$ 497, entrega leitura individual da empresa, mapa da verdade, auditoria da sangria e prioridades para os próximos passos. A ordem é essa por um motivo simples: primeiro a conta, depois a decisão acompanhada.

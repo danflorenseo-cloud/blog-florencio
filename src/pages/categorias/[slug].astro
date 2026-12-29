@@ -4,7 +4,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { AUTHOR, CATEGORIES, getCategory } from '../../consts';
+import { AUTHOR, CATEGORIES, contagem, getCategory } from '../../consts';
 import { CATEGORY_IMAGES } from '../../lib/category-images';
 import { getPublishedPosts } from '../../lib/posts';
 
@@ -22,7 +22,7 @@ const cover = CATEGORY_IMAGES[slug!];
 <!doctype html>
 <html lang="pt-BR">
 	<head>
-		<BaseHead title={`${cat.name} | Florencio Consultoria`} description={cat.question} />
+		<BaseHead title={`${cat.name} | Florêncio Consultoria`} description={cat.question} />
 	</head>
 	<body>
 		<Header />
@@ -32,7 +32,7 @@ const cover = CATEGORY_IMAGES[slug!];
 					<nav class="crumbs" aria-label="Você está em"><a href="/categorias/">Categorias</a> / {cat.name}</nav>
 					<h1>{cat.name}</h1>
 					<p class="lede">{cat.question}</p>
-					<p class="count">{posts.length} {posts.length === 1 ? 'artigo' : 'artigos'} nesta categoria</p>
+					<p class="count">{contagem(posts.length, 'artigo', 'artigos')} nesta categoria</p>
 				</div>
 				<figure class="hero-media">
 					<Image src={cover} width={900} height={600} alt="" />
@@ -45,11 +45,20 @@ const cover = CATEGORY_IMAGES[slug!];
 				))}
 			</ul>
 
+			<section class="isca-cta" aria-labelledby="isca-title">
+				<div>
+					<p class="kicker">Antes de aplicar</p>
+					<h2 id="isca-title">Receba o material de {cat.name}.</h2>
+					<p>Nome, e-mail, cargo e segmento. Depois, você decide se faz sentido aplicar para o diagnóstico.</p>
+				</div>
+				<a class="btn primary" href={`/captura/${cat.slug}/`}>Receber o material</a>
+			</section>
+
 			<section class="feed-wrap" aria-labelledby="feed-title">
 				<h2 id="feed-title">Artigos de {cat.name}</h2>
 				{
 					posts.length === 0 ? (
-						<p class="empty">Os artigos desta categoria estão em revisão.</p>
+						<p class="empty">Nenhum artigo nesta categoria ainda.</p>
 					) : (
 						<ul class="feed">
 							{posts.map((post) => (
@@ -223,6 +232,46 @@ const cover = CATEGORY_IMAGES[slug!];
 	.feedcard__meta {
 		font-size: 0.82em;
 		color: #5b5b57;
+	}
+	.isca-cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.2em 2em;
+		margin: 2.5em auto 0;
+		padding: 1.6em 1.8em;
+		max-width: 1120px;
+		border-radius: var(--r-card);
+		background: #17171a;
+		border: 1px solid rgba(244, 243, 238, 0.08);
+	}
+	.isca-cta h2 {
+		font-size: 1.5em;
+		margin: 0.2em 0 0.3em;
+	}
+	.isca-cta p {
+		margin: 0;
+		color: #c9c7bf;
+	}
+	.isca-cta .kicker {
+		font-size: 0.72em;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-weight: 700;
+		color: #e8a0a8;
+		margin: 0;
+	}
+	.isca-cta .btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
+		padding: 0 1.5em;
+		border-radius: var(--r-ctrl);
+		background: var(--brand);
+		color: #fff;
+		font-weight: 700;
+		text-decoration: none;
 	}
 	.empty {
 		color: #5b5b57;

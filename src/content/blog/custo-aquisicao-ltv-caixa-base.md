@@ -8,7 +8,6 @@ heroImage: '../../assets/growth-analytics.png'
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---
-## Resumo executivo
 
 Toda empresa que anuncia precisa responder a duas perguntas com número, e não com impressão. A primeira pergunta é quanto custa conquistar um cliente novo, somando anúncio, equipe, ferramenta e tempo comercial. A segunda pergunta é quanto esse cliente devolve em margem ao longo do relacionamento, considerando recompra, permanência e indicação. Quando a primeira conta cresce e a segunda não acompanha, aumentar a verba apenas acelera o problema. Tráfego é ferramenta. A decisão de caixa está em construir diferenciação, marca lembrada, base fiel e previsibilidade para que a aquisição deixe de carregar a empresa sozinha.
 
@@ -90,7 +89,7 @@ No fim, a pergunta central continua a mesma. Quanto a sua empresa gasta para con
 
 ## Próximos passos
 
-## Comece pelo Kit Base Fiel, R$ 97
+## Kit Base Fiel, R$ 97, em lista de espera
 
 O Kit Base Fiel reúne ferramentas para enxergar número, base e reativação sem depender de presença ao vivo. Ele é o passo para quem quer sair da impressão e colocar a própria conta na mesa, com calculadora completa, perguntas de diagnóstico rápido, plano de reativação e mensagens de apoio. O Kit entrega ferramenta e organização. Ele não entrega análise individual da sua empresa e não promete faturamento.
 

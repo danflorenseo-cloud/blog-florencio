@@ -12,6 +12,23 @@ export default defineConfig({
 	redirects: {
 		'/artigos/': '/blog/',
 		'/categoria/': '/categorias/',
+		// Endereços singulares e apelidos antigos das categorias.
+		'/categoria/caixa-e-base/': '/categorias/caixa-e-base/',
+		'/categoria/preco-sem-desconto/': '/categorias/preco-sem-desconto/',
+		'/categoria/marca-que-fica/': '/categorias/marca-que-fica/',
+		'/categoria/previsibilidade/': '/categorias/previsibilidade/',
+		'/categoria/depois-da-primeira-compra/': '/categorias/depois-da-primeira-compra/',
+		'/categoria/bastidor-de-decisao/': '/categorias/bastidor-de-decisao/',
+		'/categorias/marca-que-fica-na-cabeca/': '/categorias/marca-que-fica/',
+		'/categorias/caixa-base/': '/categorias/caixa-e-base/',
+		'/categorias/preco/': '/categorias/preco-sem-desconto/',
+		'/categorias/bastidor/': '/categorias/bastidor-de-decisao/',
+		// Artigos-modelo do início do projeto, que não existem mais.
+		'/blog/first-post/': '/blog/',
+		'/blog/second-post/': '/blog/',
+		'/blog/third-post/': '/blog/',
+		'/blog/markdown-style-guide/': '/blog/',
+		'/blog/using-mdx/': '/blog/',
 		'/termos/': '/privacidade/#termos',
 		'/termos-de-uso/': '/privacidade/#termos',
 		'/politica-de-privacidade/': '/privacidade/',

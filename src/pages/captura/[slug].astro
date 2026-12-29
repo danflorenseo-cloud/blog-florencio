@@ -1,0 +1,287 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { CATEGORIES, FORM_ENDPOINT, ISCAS, getCategory } from '../../consts';
+
+export function getStaticPaths() {
+	return CATEGORIES.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const cat = getCategory(slug!)!;
+const isca = ISCAS[slug!];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={`Material de ${cat.name} | Florêncio Consultoria`} description={cat.question} noindex={true} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<p class="kicker">Material gratuito · {cat.name}</p>
+				<h1>Receba o material de <span class="grad">{cat.name}</span> antes de aplicar.</h1>
+				<p class="lede">{cat.question}</p>
+				<p class="formato" id="formato" hidden></p>
+			</section>
+
+			<section class="capture" aria-labelledby="capture-title">
+				<div class="capture-box">
+					<h2 id="capture-title">Seus dados para receber o material</h2>
+					<form id="capture" class="form" novalidate autocomplete="on" data-endpoint={FORM_ENDPOINT} data-slug={slug} data-titulo={isca?.titulo ?? ''} data-url={isca?.url ?? ''}>
+						<input class="hp" type="text" name="site_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" />
+						<input type="hidden" name="tipo" value="captura" />
+						<input type="hidden" name="categoria" value={cat.name} />
+						<input type="hidden" name="isca" value={isca?.titulo ?? ''} />
+						<input type="hidden" name="formato" value="" />
+
+						<div class="row two">
+							<label>Nome completo<input type="text" name="nome" autocomplete="name" required /></label>
+							<label>E-mail<input type="email" name="email" inputmode="email" autocomplete="email" required /></label>
+						</div>
+						<div class="row two">
+							<label>Cargo<input type="text" name="cargo" autocomplete="organization-title" required /></label>
+							<label>Segmento de atuação<input type="text" name="segmento" required /></label>
+						</div>
+
+						<label class="consent">
+							<input type="checkbox" name="lgpd" required />
+							<span>Concordo em receber o material por e-mail e com o uso dos meus dados para esse envio e para contato comercial, conforme a <a href="/privacidade/">política de privacidade</a>.</span>
+						</label>
+
+						<button class="btn" type="submit">Receber o material</button>
+						<p class="status" id="status" role="status" aria-live="polite"></p>
+					</form>
+
+					<div class="done" id="done" hidden>
+						<p id="done-text"></p>
+						<p class="done-actions">
+							<a class="btn ghost" id="done-link" href="#" hidden>Baixar o material</a>
+							<a class="btn primary" href="/#aplicar">Aplicar para o diagnóstico</a>
+						</p>
+					</div>
+				</div>
+			</section>
+		</main>
+		<Footer />
+
+		<script>
+			const form = document.getElementById('capture') as HTMLFormElement | null;
+			const status = document.getElementById('status');
+			const done = document.getElementById('done');
+			const doneText = document.getElementById('done-text');
+			const doneLink = document.getElementById('done-link') as HTMLAnchorElement | null;
+			const formatoEl = document.getElementById('formato');
+			const params = new URLSearchParams(location.search);
+			const formato = params.get('formato') ?? '';
+
+			// Formato vindo da escada de ofertas: aparece na página e segue no registro.
+			if (formato && formatoEl && form) {
+				formatoEl.textContent = `Lista de espera: ${formato}`;
+				formatoEl.hidden = false;
+				(form.querySelector('input[name="formato"]') as HTMLInputElement).value = formato;
+			}
+
+			const utm = {
+				utm_source: params.get('utm_source') ?? '',
+				utm_medium: params.get('utm_medium') ?? '',
+				utm_campaign: params.get('utm_campaign') ?? '',
+			};
+
+			form?.addEventListener('submit', (e) => {
+				e.preventDefault();
+				if (form.querySelector<HTMLInputElement>('input[name="site_confirm"]')?.value) return;
+				if (!form.checkValidity()) {
+					form.reportValidity();
+					return;
+				}
+				const payload: Record<string, string> = {};
+				new FormData(form).forEach((value, key) => {
+					payload[key] = String(value);
+				});
+				Object.assign(payload, utm, { perfil: 'Captura' });
+				delete payload['site_confirm'];
+
+				const queued = navigator.sendBeacon(
+					form.dataset.endpoint ?? '',
+					new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=UTF-8' }),
+				);
+
+				if (!queued) {
+					if (status) status.textContent = 'Não consegui registrar agora. Tente novamente.';
+					return;
+				}
+
+				form.hidden = true;
+				if (doneText) {
+					doneText.textContent = form.dataset.url
+						? 'Recebido. Seu material está pronto para baixar e também chega no seu e-mail.'
+						: 'Recebido. Enviaremos o material para o seu e-mail.';
+				}
+				if (doneLink && form.dataset.url) {
+					doneLink.href = form.dataset.url;
+					doneLink.hidden = false;
+				}
+				done?.removeAttribute('hidden');
+			});
+		</script>
+	</body>
+</html>
+
+<style>
+	main {
+		--gutter: max(1.25em, calc(50vw - 720px + 1.25em));
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 3em 1.25em 0;
+	}
+	.kicker {
+		font-size: 0.78em;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: #e8a0a8;
+		font-weight: 700;
+		margin: 0 0 0.6em;
+	}
+	.grad {
+		background: linear-gradient(100deg, #b13a48 0%, #b13a48 55%, #8a2c36 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+	h1 {
+		font-size: clamp(2.1em, 4.4vw, 3.2em);
+		line-height: 1.05;
+		margin: 0 0 0.4em;
+	}
+	.lede {
+		color: #c9c7bf;
+		max-width: 36em;
+	}
+	.formato {
+		display: inline-block;
+		margin: 0.8em 0 0;
+		padding: 0.35em 0.9em;
+		border-radius: 999px;
+		border: 1px solid rgba(232, 160, 168, 0.55);
+		color: #e8a0a8;
+		font-size: 0.9em;
+	}
+	.capture {
+		margin-top: 2.5em;
+	}
+	.capture-box {
+		background: #17171a;
+		border: 1px solid rgba(244, 243, 238, 0.08);
+		border-radius: 24px;
+		padding: 2em;
+		max-width: 760px;
+	}
+	h2 {
+		font-size: 1.5em;
+		margin: 0 0 1em;
+	}
+	.form {
+		display: grid;
+		gap: 16px;
+	}
+	.hp {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+	}
+	.row {
+		display: grid;
+		gap: 16px;
+	}
+	.row.two {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.form > *,
+	.row > * {
+		min-width: 0;
+	}
+	label {
+		display: grid;
+		gap: 0.4em;
+		font-size: 0.85em;
+		color: #d8d6ce;
+	}
+	input[type='text'],
+	input[type='email'] {
+		width: 100%;
+		min-height: 48px;
+		padding: 0.7em 1em;
+		border-radius: var(--r-ctrl);
+		border: 1px solid rgba(244, 243, 238, 0.14);
+		background: #0f0f10;
+		color: #f4f3ee;
+		font: inherit;
+		box-sizing: border-box;
+	}
+	input:focus-visible {
+		outline: 2px solid #b13a48;
+		outline-offset: 1px;
+	}
+	.consent {
+		grid-template-columns: auto 1fr;
+		align-items: start;
+	}
+	.consent a {
+		color: #e8a0a8;
+	}
+	.btn {
+		justify-self: start;
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
+		padding: 0 1.6em;
+		border: 0;
+		border-radius: var(--r-ctrl);
+		background: var(--brand);
+		color: #fff;
+		font: inherit;
+		font-weight: 700;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.btn.ghost {
+		background: transparent;
+		border: 1px solid rgba(244, 243, 238, 0.35);
+	}
+	.btn:focus-visible {
+		outline: 3px solid #5c1a21;
+		outline-offset: 3px;
+	}
+	.status {
+		margin: 0;
+		font-size: 0.85em;
+		color: #9d9b93;
+		min-height: 1.2em;
+	}
+	.done p {
+		color: #f4f3ee;
+	}
+	.done-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75em;
+	}
+
+	@media (max-width: 700px) {
+		main {
+			padding-top: 2em;
+		}
+		.capture-box {
+			padding: 1.4em;
+		}
+		.row.two {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

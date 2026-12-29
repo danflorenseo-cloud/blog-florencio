@@ -1,8 +1,23 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-horizontal-light.png';
-import { FORM_ENDPOINT, FORMATOS, FATURAMENTO, INVESTIMENTO, GARGALOS, WHATSAPP_NUMBER, MAIN_SITE_URL } from '../consts';
+import {
+	FORM_ENDPOINT,
+	FORMATOS,
+	FATURAMENTO,
+	INVESTIMENTO,
+	GARGALOS,
+	WHATSAPP_NUMBER,
+	WHATSAPP_DISPLAY,
+	MAIN_SITE_URL,
+} from '../consts';
 
+interface Props {
+	// A política de privacidade não exibe o formulário.
+	showForm?: boolean;
+}
+
+const { showForm = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -15,9 +30,18 @@ const year = new Date().getFullYear();
 			<p class="lead">
 				Conte um pouco da sua empresa. Eu analiso as respostas e retorno pelo WhatsApp se houver aderência.
 			</p>
-			<Image src={logo} width={260} height={130} alt="Florencio Consultoria" class="foot-logo" />
+			<p class="lead">Aplicar não compromete nenhum pagamento. A análise confirma encaixe antes de qualquer sessão ou proposta.</p>
+			<Image src={logo} width={260} height={130} alt="Florêncio Consultoria" class="foot-logo" />
 		</div>
 
+		{!showForm && (
+			<p class="lead no-form">
+				Para aplicar, volte à <a href="/#aplicar">página inicial</a> e preencha o formulário, ou fale pelo WhatsApp
+				<a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a>.
+			</p>
+		)}
+
+		{showForm && (
 		<form id="form" class="form" novalidate autocomplete="on" data-endpoint={FORM_ENDPOINT} data-wa={WHATSAPP_NUMBER}>
 			<input class="hp" type="text" name="site_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
@@ -54,6 +78,13 @@ const year = new Date().getFullYear();
 				</label>
 			</div>
 
+			<label>Formato de interesse
+				<select name="formato" required>
+					<option value="">Selecione</option>
+					{FORMATOS.map((o) => <option>{o}</option>)}
+				</select>
+			</label>
+
 			<label>Quer contar mais? <span class="opt">(opcional)</span>
 				<textarea name="obs" maxlength="400" rows="3"></textarea>
 			</label>
@@ -69,10 +100,11 @@ const year = new Date().getFullYear();
 				<a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener">Falar no WhatsApp agora</a>
 			</p>
 		</form>
+		)}
 	</div>
 
 	<div class="foot-bottom">
-		<p>&copy; {year} Danilo Florencio. Todos os direitos reservados.</p>
+		<p>&copy; {year} Danilo Florêncio. Todos os direitos reservados.</p>
 		<nav aria-label="Rodapé">
 			<a href={MAIN_SITE_URL}>Site principal</a>
 			<a href="/privacidade/">Política de Privacidade</a>

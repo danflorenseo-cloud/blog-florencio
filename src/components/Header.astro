@@ -8,6 +8,7 @@ const links = [
 	{ href: '/', label: 'Início' },
 	{ href: '/blog/', label: 'Artigos' },
 	{ href: '/categorias/', label: 'Categorias' },
+	{ href: '/youtube/', label: 'YouTube' },
 	{ href: '/sobre/', label: 'Sobre' },
 ];
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -15,7 +16,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <header>
 	<nav aria-label="Principal">
-		<a class="brand" href="/" aria-label="Florencio Consultoria, página inicial"><Image src={logo} width={170} height={85} alt="Florencio Consultoria" /><span class="brand-tag">Blog</span></a>
+		<a class="brand" href="/" aria-label="Florêncio Consultoria, página inicial"><Image src={logo} width={170} height={85} alt="Florêncio Consultoria" /><span class="brand-tag">Blog</span></a>
 		<ul>
 			{
 				links.map((link) => (
@@ -26,7 +27,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 					</li>
 				))
 			}
-			<li><a href="https://www.youtube.com/@FlorencioConsultoria" target="_blank" rel="noopener noreferrer">YouTube</a></li>
 			<li><a href={MAIN_SITE_URL} class="main-site">Site principal</a></li>
 		</ul>
 	</nav>

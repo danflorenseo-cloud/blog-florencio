@@ -8,7 +8,6 @@ heroImage: '../../assets/executive-office.png'
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---
-## Resumo executivo
 
 Uma marca forte não é apenas uma marca conhecida. Ela é uma marca lembrada no momento certo, associada a uma identidade que o cliente reconhece como desejável e sustentada por uma experiência que confirma essa promessa. Quando isso acontece, a conversa comercial muda de nível. O cliente deixa de comparar somente preço, prazo e condição de pagamento. Ele passa a comparar também o que aquela escolha diz sobre ele, sobre a empresa dele e sobre o padrão que ele quer manter.
 
@@ -94,7 +93,6 @@ Leve para a reunião três decisões. Defina a identidade que a empresa quer sus
 - Que padrão operacional precisamos sustentar todos os dias para merecer a percepção que desejamos?
 - Qual correção de marca mais protege margem nos próximos noventa dias?
 
-## Chamada de oferta
 
 Se a sua empresa é lembrada apenas quando faz promoção, o problema pode estar na identidade percebida, na oferta ou na experiência que confirma a promessa. O Diagnóstico Base Fiel foi desenhado para mapear esses pontos com leitura de caixa, margem, aquisição e base. A conversa parte dos números e dos sinais reais da operação, sem promessa de resultado e sem receita pronta.
 
