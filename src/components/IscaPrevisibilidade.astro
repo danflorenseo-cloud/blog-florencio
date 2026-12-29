@@ -16,6 +16,7 @@ const itens = [
 
 {variante === 'destaque' ? (
 	<section class="isca isca--destaque" aria-labelledby="isca-previsibilidade-title">
+		<img class="isca__img" src="/isca-previsibilidade.webp" alt="Material gratuito de Previsibilidade de receita" width="2080" height="1008" loading="lazy" />
 		<div>
 			<p class="isca__kicker">Material gratuito</p>
 			<h2 id="isca-previsibilidade-title">Previsibilidade de receita</h2>
@@ -50,6 +51,12 @@ const itens = [
 		background: #17171a;
 		color: #f4f3ee;
 		border: 1px solid rgba(244, 243, 238, 0.08);
+	}
+	.isca__img {
+		flex-basis: 100%;
+		width: 100%;
+		height: auto;
+		border-radius: 10px;
 	}
 	.isca--destaque h2 {
 		font-size: 1.5em;
