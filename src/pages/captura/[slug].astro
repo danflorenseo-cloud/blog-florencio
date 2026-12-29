@@ -2,7 +2,7 @@
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import { CATEGORIES, FORM_ENDPOINT, ISCAS, getCategory } from '../../consts';
+import { CATEGORIES, DIAGNOSTICO_FORM_URL, ISCAS, LEAD_API, getCategory } from '../../consts';
 
 export function getStaticPaths() {
 	return CATEGORIES.map((c) => ({ params: { slug: c.slug } }));
@@ -23,7 +23,7 @@ const isca = ISCAS[slug!];
 		<main>
 			<section class="intro">
 				<p class="kicker">Material gratuito · {cat.name}</p>
-				<h1>Receba o material de <span class="grad">{cat.name}</span> antes de aplicar.</h1>
+				<h1>Receba o material de <span class="grad">{cat.name}</span> gratuitamente.</h1>
 				<p class="lede">{cat.question}</p>
 				<p class="formato" id="formato" hidden></p>
 			</section>
@@ -31,7 +31,7 @@ const isca = ISCAS[slug!];
 			<section class="capture" aria-labelledby="capture-title">
 				<div class="capture-box">
 					<h2 id="capture-title">Seus dados para receber o material</h2>
-					<form id="capture" class="form" novalidate autocomplete="on" data-endpoint={FORM_ENDPOINT} data-slug={slug} data-titulo={isca?.titulo ?? ''} data-url={isca?.url ?? ''}>
+					<form id="capture" class="form" novalidate autocomplete="on" data-endpoint={LEAD_API} data-slug={slug} data-titulo={isca?.titulo ?? ''} data-url={isca?.url ?? ''}>
 						<input class="hp" type="text" name="site_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" />
 						<input type="hidden" name="tipo" value="captura" />
 						<input type="hidden" name="categoria" value={cat.name} />
@@ -41,10 +41,6 @@ const isca = ISCAS[slug!];
 						<div class="row two">
 							<label>Nome completo<input type="text" name="nome" autocomplete="name" required /></label>
 							<label>E-mail<input type="email" name="email" inputmode="email" autocomplete="email" required /></label>
-						</div>
-						<div class="row two">
-							<label>Cargo<input type="text" name="cargo" autocomplete="organization-title" required /></label>
-							<label>Segmento de atuação<input type="text" name="segmento" required /></label>
 						</div>
 
 						<label class="consent">
@@ -60,7 +56,7 @@ const isca = ISCAS[slug!];
 						<p id="done-text"></p>
 						<p class="done-actions">
 							<a class="btn ghost" id="done-link" href="#" hidden>Baixar o material</a>
-							<a class="btn primary" href="/#aplicar">Aplicar para o diagnóstico</a>
+							<a class="btn primary" href={DIAGNOSTICO_FORM_URL}>Quero o Diagnóstico</a>
 						</p>
 					</div>
 				</div>
@@ -91,24 +87,28 @@ const isca = ISCAS[slug!];
 				utm_campaign: params.get('utm_campaign') ?? '',
 			};
 
-			form?.addEventListener('submit', (e) => {
+			form?.addEventListener('submit', async (e) => {
 				e.preventDefault();
 				if (form.querySelector<HTMLInputElement>('input[name="site_confirm"]')?.value) return;
 				if (!form.checkValidity()) {
 					form.reportValidity();
 					return;
 				}
-				const payload: Record<string, string> = {};
-				new FormData(form).forEach((value, key) => {
-					payload[key] = String(value);
-				});
-				Object.assign(payload, utm, { perfil: 'Captura' });
-				delete payload['site_confirm'];
+				const consentimento = form.querySelector<HTMLInputElement>('input[name="lgpd"]')?.checked === true;
+				const isca = form.querySelector<HTMLInputElement>('input[name="isca"]')?.value ?? '';
+				const categoria = form.querySelector<HTMLInputElement>('input[name="categoria"]')?.value ?? '';
+				const nome = (form.querySelector<HTMLInputElement>('input[name="nome"]')?.value ?? '').trim();
+				const email = (form.querySelector<HTMLInputElement>('input[name="email"]')?.value ?? '').trim();
 
-				const queued = navigator.sendBeacon(
-					form.dataset.endpoint ?? '',
-					new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=UTF-8' }),
-				);
+				// Grava no Brevo pela rota /api/lead/isca. Entrega do material continua igual.
+				const queued = await fetch(`${form.dataset.endpoint ?? ''}/isca`, {
+					method: 'POST',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({ nome, email, isca, categoria, consentimento, pagina: location.pathname, ...utm }),
+					keepalive: true,
+				})
+					.then((r) => r.ok)
+					.catch(() => false);
 
 				if (!queued) {
 					if (status) status.textContent = 'Não consegui registrar agora. Tente novamente.';

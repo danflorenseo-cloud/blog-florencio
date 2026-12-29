@@ -88,24 +88,16 @@ export const ISCAS: Record<string, { titulo: string; url: string }> = {
 	'bastidor-de-decisao': { titulo: 'Material de Bastidor de Decisão', url: '' },
 };
 
-// Mesmo destino do formulário do site principal (planilha Google Apps Script).
-export const FORM_ENDPOINT =
-	'https://script.google.com/macros/s/AKfycbzBxxP6kjnqQjultNxoPPI1MVOgwrS1dXdYEDYk0efkH2AJhKtJhyJ846BoOPGN8mEY/exec';
+// Rota de servidor do site principal (Worker florencio-api), que grava no Brevo.
+export const LEAD_API = 'https://florencioconsultoria.com.br/api/lead';
+export const DIAGNOSTICO_FORM_URL = 'https://florencioconsultoria.com.br/diagnostico/#diagnostico-form';
 // WhatsApp de atendimento.
 export const WHATSAPP_NUMBER = '5511940713206';
 export const WHATSAPP_DISPLAY = '(11) 94071-3206';
 export const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@FlorencioConsultoria';
 
 // Formatos de interesse, iguais aos do site principal.
-export const FORMATOS = [
-	'Kit Base Fiel',
-	'Curso gravado Base Fiel',
-	'Diagnóstico Base Fiel',
-	'Mentoria Base Fiel para Donos',
-	'Consultoria Base Fiel',
-	'Repasse SEOK',
-	'Ainda não sei',
-];
+export const FORMATOS = ['Mentoria Base Fiel para Donos', 'Consultoria Base Fiel'];
 export const FATURAMENTO = [
 	'Até R$ 50 mil',
 	'R$ 50-150 mil',
@@ -130,8 +122,7 @@ export const GARGALOS = [
 ];
 
 // Escada de ofertas, na mesma ordem do site principal.
-// Kit tem compra direta (checkout Cakto). Diagnóstico e demais pedem aplicação antes do pagamento; o checkout só é enviado após aprovação.
-// Curso segue na lista de espera.
+// Kit tem compra direta (checkout Cakto). Diagnóstico tem mini formulário antes do checkout. Aplicação pública: mentoria e consultoria.
 export const ESCADA = [
 	{
 		kicker: 'Entrada',
@@ -140,23 +131,15 @@ export const ESCADA = [
 		texto: 'Material para medir LTV, custo de aquisição e base.',
 		cta: 'Comprar agora',
 		href: 'https://pay.cakto.com.br/n9z3cmd_1581724',
-		nota: 'Parcelado em até 12x, com juros por conta do cliente.',
-	},
-	{
-		kicker: 'Entrada',
-		nome: 'Curso gravado Base Fiel',
-		preco: 'Preço a confirmar',
-		texto: 'Curso gravado em etapas, com ferramentas e suporte limitado, sem live e sem encontro.',
-		cta: 'Entrar na lista de espera',
-		href: '/captura/caixa-e-base/?formato=Curso%20gravado%20Base%20Fiel',
+		nota: 'Garantia de 7 dias.',
 	},
 	{
 		kicker: 'Porta seletiva',
 		nome: 'Diagnóstico Base Fiel',
 		preco: 'R$ 497',
 		texto: 'Sessão individual com mapa de gargalos e prioridades de 30, 60 e 90 dias.',
-		cta: 'Aplicar para o diagnóstico',
-		href: '/#aplicar',
+		cta: 'Quero o Diagnóstico',
+		href: DIAGNOSTICO_FORM_URL,
 	},
 	{
 		kicker: 'Direção',
@@ -170,16 +153,8 @@ export const ESCADA = [
 		kicker: 'Sistema',
 		nome: 'Consultoria Base Fiel',
 		preco: 'Paga à parte',
-		texto: 'Estratégia para reconstruir o sistema de crescimento. Pode ser dividida com a SEOK.',
+		texto: 'Estratégia para reconstruir o sistema de crescimento. ',
 		cta: 'Aplicar para a consultoria',
-		href: '/#aplicar',
-	},
-	{
-		kicker: 'Repasse',
-		nome: 'Repasse SEOK',
-		preco: 'Sessão estratégica',
-		texto: 'Se a empresa precisar de máquina de execução, levanto a mão para a assessoria da SEOK, em contrato próprio.',
-		cta: 'Aplicar para o repasse',
 		href: '/#aplicar',
 	},
 ];

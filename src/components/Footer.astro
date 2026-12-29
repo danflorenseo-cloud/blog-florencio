@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-horizontal-light.png';
 import {
-	FORM_ENDPOINT,
+	LEAD_API,
 	FORMATOS,
 	FATURAMENTO,
 	INVESTIMENTO,
@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
 			<p class="lead">
 				Conte um pouco da sua empresa. Eu analiso as respostas e retorno pelo WhatsApp se houver aderência.
 			</p>
-			<p class="lead">Aplicar não compromete nenhum pagamento. A análise confirma encaixe antes de qualquer sessão ou proposta.</p>
+			<p class="lead">Aplicar não garante vaga, preço final nem pagamento imediato. A análise confirma aderência antes de qualquer proposta.</p>
 			<Image src={logo} width={260} height={130} alt="Florêncio Consultoria" class="foot-logo" />
 		</div>
 
@@ -42,7 +42,7 @@ const year = new Date().getFullYear();
 		)}
 
 		{showForm && (
-		<form id="form" class="form" novalidate autocomplete="on" data-endpoint={FORM_ENDPOINT} data-wa={WHATSAPP_NUMBER}>
+		<form id="form" class="form" novalidate autocomplete="on" data-endpoint={LEAD_API} data-wa={WHATSAPP_NUMBER}>
 			<input class="hp" type="text" name="site_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
 			<div class="row two">
@@ -52,6 +52,9 @@ const year = new Date().getFullYear();
 			<div class="row two">
 				<label>Cargo<input type="text" name="cargo" autocomplete="organization-title" required /></label>
 				<label>WhatsApp com DDD<input type="tel" name="whats" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="tel" required /></label>
+			</div>
+			<div class="row two">
+				<label>E-mail<input type="email" name="email" inputmode="email" autocomplete="email" required /></label>
 			</div>
 			<div class="row two">
 				<label>Site ou Instagram da empresa<input type="text" name="site" required /></label>
@@ -133,7 +136,7 @@ const year = new Date().getFullYear();
 		utm_campaign: params.get('utm_campaign') ?? '',
 	};
 
-	form?.addEventListener('submit', (e) => {
+	form?.addEventListener('submit', async (e) => {
 		e.preventDefault();
 		if (!form) return;
 		if (form.querySelector<HTMLInputElement>('input[name="site_confirm"]')?.value) return;
@@ -155,8 +158,28 @@ const year = new Date().getFullYear();
 			...utm,
 		});
 
+		// Grava no Brevo pela rota /api/lead/aplicacao. O WhatsApp abaixo segue como antes.
 		const queued = endpoint
-			? navigator.sendBeacon(endpoint, new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=UTF-8' }))
+			? await fetch(`${endpoint}/aplicacao`, {
+					method: 'POST',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({
+						nome: payload['nome'] ?? '',
+						email: payload['email'] ?? '',
+						whats: payload['whats'] ?? '',
+						empresa: payload['empresa'] ?? '',
+						segmento: payload['segmento'] ?? '',
+						faturamento: payload['fat'] ?? '',
+						gargalo: payload['gargalo'] ?? '',
+						formato: payload['formato'] ?? '',
+						consentimento: form.querySelector<HTMLInputElement>('input[name="lgpd"]')?.checked === true,
+						pagina: location.pathname,
+						...utm,
+					}),
+					keepalive: true,
+				})
+					.then((r) => r.ok)
+					.catch(() => false)
 			: false;
 
 		// Mensagem pronta para o WhatsApp, igual ao site principal.

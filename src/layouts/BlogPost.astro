@@ -4,7 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { AUTHOR, ISCAS, getCategory } from '../consts';
+import { AUTHOR, DIAGNOSTICO_FORM_URL, ISCAS, getCategory } from '../consts';
 import { CATEGORY_IMAGES } from '../lib/category-images';
 
 interface Related {
@@ -153,7 +153,7 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 							<h2 id="cta-title">Quer ver isso aplicado à sua empresa?</h2>
 							<p>O Diagnóstico Base Fiel mostra onde o dinheiro escapa e por onde começar. R$ 497, com sessão individual e mapa por escrito.</p>
 							<p class="cta-actions">
-								<a class="btn primary" href="/#aplicar">Aplicar para o diagnóstico</a>
+								<a class="btn primary" href={DIAGNOSTICO_FORM_URL}>Quero o Diagnóstico</a>
 								{isca && <a class="btn ghost" href={`/captura/${cat?.slug ?? ''}/`}>Receber o material de {cat?.name}</a>}
 							</p>
 							<p class="cta-more"><a href={`/categorias/${cat?.slug ?? ''}/`}>Mais sobre {cat?.name}</a></p>
