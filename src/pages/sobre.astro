@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../consts';
 import danilo from '../assets/danilo-trabalhando.jpg';
+import growth from '../assets/growth-analytics.png';
 import avatar from '../assets/avatar-danilo.jpg';
 
 const beliefs = [
@@ -76,6 +77,10 @@ const beliefs = [
 				<p>Minha trajetória começou no design e nas redes sociais, quando percebi cedo que post bonito não paga conta. Depois fui para performance e tráfego pago, trabalhando com campanhas, orçamento, segmentação, página, processo comercial e leitura de resultado.</p>
 				<p>Com o tempo, o trabalho deixou de ser só anúncio e passou a ser sistema: aquisição, qualificação, CRM, automação, retenção, recompra e indicação. É dessa leitura que nasce a Base Fiel. Tráfego traz gente. O que constrói empresa previsível é diferenciação, marca, relacionamento e cliente que volta.</p>
 			</section>
+
+			<figure class="sobre-band" data-reveal>
+				<Image src={growth} width={1200} height={520} alt="" />
+			</figure>
 
 			<section class="beliefs" data-reveal>
 				<p class="kicker">Experiência</p>
@@ -312,5 +317,19 @@ const beliefs = [
 		.grid {
 			grid-template-columns: 1fr;
 		}
+	}
+</style>
+
+<style>
+	.sobre-band {
+		margin: 2.5rem auto;
+		max-width: 1120px;
+		padding: 0 1.25rem;
+	}
+	.sobre-band img {
+		width: 100%;
+		height: auto;
+		border-radius: 14px;
+		display: block;
 	}
 </style>
