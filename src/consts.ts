@@ -84,7 +84,7 @@ export const ISCAS: Record<string, { id: string; titulo: string; url: string }> 
 	'caixa-e-base': { id: 'caixa-e-base', titulo: 'Material de Caixa e Base', url: '' },
 	'preco-sem-desconto': { id: 'preco-sem-desconto', titulo: 'Material de Preço sem Desconto', url: '' },
 	'marca-que-fica': { id: 'marca-que-fica', titulo: 'Material de Marca que Fica na Cabeça', url: '' },
-	previsibilidade: { id: 'material-previsibilidade', titulo: 'Material de Previsibilidade', url: 'https://drive.google.com/file/d/1A18LZjbgA9zReWLc0xQowUf6VN8TZQWX/view?usp=sharing' },
+	previsibilidade: { id: 'material-previsibilidade', titulo: 'Material de Previsibilidade', url: 'https://drive.google.com/uc?export=download&id=1A18LZjbgA9zReWLc0xQowUf6VN8TZQWX' },
 	'depois-da-primeira-compra': { id: 'depois-da-primeira-compra', titulo: 'Material de Depois da Primeira Compra', url: '' },
 	'bastidor-de-decisao': { id: 'bastidor-de-decisao', titulo: 'Material de Bastidor de Decisão', url: '' },
 };
