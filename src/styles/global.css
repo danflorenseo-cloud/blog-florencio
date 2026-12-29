@@ -4,6 +4,10 @@
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
 
+html {
+	scroll-padding-top: 110px;
+}
+
 :root {
 	/* Florencio no escuro: grafite profundo, vinho e gradiente quente */
 	--offwhite: #f4f3ee;

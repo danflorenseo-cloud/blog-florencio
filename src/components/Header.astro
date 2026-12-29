@@ -15,7 +15,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <header>
 	<nav aria-label="Principal">
-		<a class="brand" href="/" aria-label="Florencio Consultoria, página inicial"><Image src={logo} width={170} height={85} alt="Florencio Consultoria" /></a>
+		<a class="brand" href="/" aria-label="Florencio Consultoria, página inicial"><Image src={logo} width={170} height={85} alt="Florencio Consultoria" /><span class="brand-tag">Blog</span></a>
 		<ul>
 			{
 				links.map((link) => (
@@ -26,6 +26,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 					</li>
 				))
 			}
+			<li><a href="https://www.youtube.com/@FlorencioConsultoria" target="_blank" rel="noopener noreferrer">YouTube</a></li>
 			<li><a href={MAIN_SITE_URL} class="main-site">Site principal</a></li>
 		</ul>
 	</nav>
@@ -54,12 +55,26 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 		display: flex;
 		padding: 0.8em 0;
 	}
+	.brand-tag {
+		align-self: center;
+		margin-left: 0.6em;
+		white-space: nowrap;
+		padding: 0.25em 0.7em;
+		border: 1px solid rgba(232, 160, 168, 0.55);
+		border-radius: 999px;
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #e8a0a8;
+	}
 	.brand img {
 		width: 170px;
 		height: auto;
 		border-radius: 0;
 	}
 	ul {
+		flex: 1 1 100%;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.25em 1em;

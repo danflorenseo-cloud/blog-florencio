@@ -32,7 +32,7 @@ const cover = CATEGORY_IMAGES[slug!];
 					<nav class="crumbs" aria-label="Você está em"><a href="/categorias/">Categorias</a> / {cat.name}</nav>
 					<h1>{cat.name}</h1>
 					<p class="lede">{cat.question}</p>
-					<p class="count">{posts.length} artigo(s) nesta categoria</p>
+					<p class="count">{posts.length} {posts.length === 1 ? 'artigo' : 'artigos'} nesta categoria</p>
 				</div>
 				<figure class="hero-media">
 					<Image src={cover} width={900} height={600} alt="" />

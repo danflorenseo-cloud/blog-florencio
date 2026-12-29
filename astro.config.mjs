@@ -8,6 +8,14 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	site: 'https://blog.florencioconsultoria.com.br',
 	integrations: [mdx(), sitemap()],
+	// Endereços intuitivos que levam às páginas reais.
+	redirects: {
+		'/artigos/': '/blog/',
+		'/categoria/': '/categorias/',
+		'/termos/': '/privacidade/#termos',
+		'/termos-de-uso/': '/privacidade/#termos',
+		'/politica-de-privacidade/': '/privacidade/',
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),
