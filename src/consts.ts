@@ -78,14 +78,15 @@ export function getCategory(slug: string) {
 	return CATEGORIES.find((c) => c.slug === slug);
 }
 
-// Isca de captura por categoria. `url` fica vazia até o material e o link de entrega serem enviados.
-export const ISCAS: Record<string, { titulo: string; url: string }> = {
-	'caixa-e-base': { titulo: 'Material de Caixa e Base', url: '' },
-	'preco-sem-desconto': { titulo: 'Material de Preço sem Desconto', url: '' },
-	'marca-que-fica': { titulo: 'Material de Marca que Fica na Cabeça', url: '' },
-	previsibilidade: { titulo: 'Material de Previsibilidade', url: '' },
-	'depois-da-primeira-compra': { titulo: 'Material de Depois da Primeira Compra', url: '' },
-	'bastidor-de-decisao': { titulo: 'Material de Bastidor de Decisão', url: '' },
+// Isca de captura por categoria. `id` é o valor enviado ao Brevo (ISCA_BLOG).
+// `url` só existe quando o arquivo já está disponível: sem url, a captura não coleta dados.
+export const ISCAS: Record<string, { id: string; titulo: string; url: string }> = {
+	'caixa-e-base': { id: 'caixa-e-base', titulo: 'Material de Caixa e Base', url: '' },
+	'preco-sem-desconto': { id: 'preco-sem-desconto', titulo: 'Material de Preço sem Desconto', url: '' },
+	'marca-que-fica': { id: 'marca-que-fica', titulo: 'Material de Marca que Fica na Cabeça', url: '' },
+	previsibilidade: { id: 'material-previsibilidade', titulo: 'Material de Previsibilidade', url: 'https://drive.google.com/file/d/1A18LZjbgA9zReWLc0xQowUf6VN8TZQWX/view?usp=sharing' },
+	'depois-da-primeira-compra': { id: 'depois-da-primeira-compra', titulo: 'Material de Depois da Primeira Compra', url: '' },
+	'bastidor-de-decisao': { id: 'bastidor-de-decisao', titulo: 'Material de Bastidor de Decisão', url: '' },
 };
 
 // Rota de servidor do site principal (Worker florencio-api), que grava no Brevo.

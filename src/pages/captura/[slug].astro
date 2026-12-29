@@ -35,7 +35,7 @@ const isca = ISCAS[slug!];
 						<input class="hp" type="text" name="site_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" />
 						<input type="hidden" name="tipo" value="captura" />
 						<input type="hidden" name="categoria" value={cat.name} />
-						<input type="hidden" name="isca" value={isca?.titulo ?? ''} />
+						<input type="hidden" name="isca" value={isca?.id ?? ''} />
 						<input type="hidden" name="formato" value="" />
 
 						<div class="row two">
@@ -81,6 +81,15 @@ const isca = ISCAS[slug!];
 				(form.querySelector('input[name="formato"]') as HTMLInputElement).value = formato;
 			}
 
+			// Sem arquivo disponível, não coleta dados nem promete envio.
+			if (form && !form.dataset.url) {
+				form.hidden = true;
+				if (done && doneText) {
+					doneText.textContent = 'Este material ainda não está disponível. Enquanto isso, você pode conhecer o Diagnóstico.';
+					done.removeAttribute('hidden');
+				}
+			}
+
 			const utm = {
 				utm_source: params.get('utm_source') ?? '',
 				utm_medium: params.get('utm_medium') ?? '',
@@ -110,22 +119,21 @@ const isca = ISCAS[slug!];
 					.then((r) => r.ok)
 					.catch(() => false);
 
+				// Só libera o arquivo depois que o Brevo confirmou o registro.
 				if (!queued) {
-					if (status) status.textContent = 'Não consegui registrar agora. Tente novamente.';
+					if (status) status.textContent = 'Não consegui registrar agora, então não liberei o material. Tente novamente.';
 					return;
 				}
 
+				const url = form.dataset.url ?? '';
 				form.hidden = true;
-				if (doneText) {
-					doneText.textContent = form.dataset.url
-						? 'Recebido. Seu material está pronto para baixar e também chega no seu e-mail.'
-						: 'Recebido. Enviaremos o material para o seu e-mail.';
-				}
-				if (doneLink && form.dataset.url) {
-					doneLink.href = form.dataset.url;
+				if (doneText) doneText.textContent = 'Recebido. Abrindo o material para download.';
+				if (doneLink) {
+					doneLink.href = url;
 					doneLink.hidden = false;
 				}
 				done?.removeAttribute('hidden');
+				window.location.href = url;
 			});
 		</script>
 	</body>
