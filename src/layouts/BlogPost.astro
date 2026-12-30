@@ -121,6 +121,8 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 				<div class="layout">
 					<aside class="rail" aria-label="Neste artigo">
 						<div class="rail-sticky">
+							<p class="rail-label">Neste artigo</p>
+							<ol class="toc" id="toc"></ol>
 							<p class="rail-label">Compartilhar</p>
 							<ul class="social">
 								<li><a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">WhatsApp</a></li>
@@ -197,6 +199,7 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 			const heads = document.querySelectorAll<HTMLHeadingElement>('.prose h2');
 			heads.forEach((h, i) => {
 				if (!h.id) h.id = `secao-${i + 1}`;
+				if (i >= 4) return; // lateral: no máximo 4 títulos
 				const li = document.createElement('li');
 				const a = document.createElement('a');
 				a.href = `#${h.id}`;
