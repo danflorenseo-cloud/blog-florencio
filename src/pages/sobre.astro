@@ -1,130 +1,91 @@
 ---
-import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../consts';
-import danilo from '../assets/danilo-trabalhando.jpg';
-import growth from '../assets/growth-analytics.png';
-import exec from '../assets/executive-vision.png';
-import avatar from '../assets/avatar-danilo.jpg';
-
-const beliefs = [
-	{ t: 'Tráfego é ferramenta.', d: 'Anúncio coloca gente na porta. Quem decide o resultado é a base que volta, indica e paga pelo valor.' },
-	{ t: 'Base fiel antes de verba.', d: 'Antes de aumentar investimento, olhe o cliente que já comprou. É a conta mais barata da empresa.' },
-	{ t: 'Processo torna resultado replicável.', d: 'Sem rotina de leitura e responsáveis claros, cada mês começa do zero.' },
-	{ t: 'Número sem prova não entra.', d: 'Não publicamos resultado, logo ou depoimento sem comprovação e permissão.' },
-	{ t: 'Profundidade acima de amplitude.', d: 'Poucos temas, tratados até a decisão. Sem tutorial de plataforma e sem promessa de atalho.' },
-	{ t: 'Não paramos de aprender.', d: 'O mercado muda rápido. A tese se mantém quando a leitura é atualizada com dados reais.' },
-];
+// Página espelha o Sobre do site principal. Fotos em public/sobre/.
+const SITE = 'https://florencioconsultoria.com.br';
 ---
 
 <!doctype html>
 <html lang="pt-BR">
 	<head>
-		<BaseHead title="Sobre | Florêncio Consultoria" description="Quem escreve o blog e qual tese orienta os artigos." />
+		<BaseHead title="Sobre | Florêncio Consultoria" description="Trajetória de Danilo Florêncio em aquisição, funil, CRM e oferta, com foco em empresas que já vendem." />
 	</head>
 	<body>
 		<Header />
 		<main>
 			<section class="hero" data-reveal>
-				<div class="hero-text">
-					<p class="label">Sobre</p>
-					<h1>Marketing para quem <span class="grad">decide</span> o rumo da empresa.</h1>
-					<p class="lede">
-						{AUTHOR.name} é consultor de marketing. Ajuda empresas que já vendem a enxergar aquisição, marca,
-						processo comercial e retenção como um sistema só.
-					</p>
-					<p class="role">{AUTHOR.role}</p>
-				</div>
-				<figure class="hero-photo">
-					<Image src={danilo} width={800} height={1000} alt="Danilo Florêncio sentado em escritório" loading="eager" />
-				</figure>
+				<p class="kicker">Sobre</p>
+				<h1>Eu sou Danilo Florêncio.</h1>
+				<p class="sub">Trabalho com aquisição, funil, CRM, oferta e rotina de decisão há anos, dos dois lados da mesa: operando campanha e dirigindo o crescimento de empresas que já vendem.</p>
+				<p><a class="btn primary" href={`${SITE}/diagnostico/`}>Fazer o diagnóstico</a></p>
 			</section>
 
-			<section class="thesis" data-reveal>
-				<p>Tráfego é ferramenta. O trabalho é construir <em>demanda que volta, indica e sustenta margem.</em></p>
-			</section>
-
-			<section class="beliefs light" aria-labelledby="beliefs-title" data-reveal>
-				<p class="kicker">No que acreditamos</p>
-				<h2 id="beliefs-title">Seis princípios que orientam cada artigo.</h2>
-				<ul class="grid">
-					{beliefs.map((b, i) => (
-						<li>
-							<span class="idx">0{i + 1}</span>
-							<h3>{b.t}</h3>
-							<p>{b.d}</p>
-						</li>
-					))}
-				</ul>
-			</section>
-
-			<section class="bio" data-reveal>
-				<div class="bio-card">
-					<Image src={danilo} width={640} height={800} alt="Danilo Florêncio trabalhando à mesa" />
+			<section class="sob-sec" data-reveal>
+				<div class="sob-tres">
 					<div>
 						<p class="kicker">Quem conduz</p>
 						<h2>Danilo Florencio, consultor de marketing e Head de Performance.</h2>
-						<p>Eu sou Danilo Florencio, consultor de marketing e Head de Performance na SEOK Wellness. Na Florencio Consultoria, eu trabalho com empresas que já vendem, já anunciam e já têm operação, mas estão estagnadas, gastando muito para conquistar cliente e retendo pouco depois da primeira compra.</p>
-						<p>Atendo qualquer segmento desde que a empresa já fature. Wellness, saúde e spa aparecem muito no meu trabalho porque são mercados onde eu atuo todos os dias, mas eles não são o limite da consultoria.</p>
+						<p class="lead">Eu sou Danilo Florencio, consultor de marketing e Head de Performance na SEOK Wellness. Na Florencio Consultoria, eu trabalho com empresas que já vendem, já anunciam e já têm operação, mas estão estagnadas, gastando muito para conquistar cliente e retendo pouco depois da primeira compra.</p>
+						<p class="lead">Atendo qualquer segmento desde que a empresa já fature. Wellness, saúde e spa aparecem muito no meu trabalho porque são mercados onde eu atuo todos os dias, mas eles não são o limite da consultoria.</p>
+					</div>
+					<figure class="sob-foto">
+						<img src="/sobre/danilo-trabalhando.jpg" alt="Danilo Florêncio trabalhando à mesa" width="900" height="1200" loading="lazy" />
+					</figure>
+					<div>
+						<p class="kicker">Trajetória</p>
+						<h2>De post bonito a sistema de crescimento.</h2>
+						<p class="lead">Minha trajetória começou no design e nas redes sociais, quando percebi cedo que post bonito não paga conta. Depois fui para performance e tráfego pago, trabalhando com campanhas, orçamento, segmentação, página, processo comercial e leitura de resultado.</p>
+						<p class="lead">Com o tempo, o trabalho deixou de ser só anúncio e passou a ser sistema: aquisição, qualificação, CRM, automação, retenção, recompra e indicação. É dessa leitura que nasce a Base Fiel. Tráfego traz gente. O que constrói empresa previsível é diferenciação, marca, relacionamento e cliente que volta.</p>
 					</div>
 				</div>
 			</section>
 
-			<section class="beliefs light" data-reveal>
-				<p class="kicker">Trajetória</p>
-				<h2>De post bonito a sistema de crescimento.</h2>
-				<p>Minha trajetória começou no design e nas redes sociais, quando percebi cedo que post bonito não paga conta. Depois fui para performance e tráfego pago, trabalhando com campanhas, orçamento, segmentação, página, processo comercial e leitura de resultado.</p>
-				<p>Com o tempo, o trabalho deixou de ser só anúncio e passou a ser sistema: aquisição, qualificação, CRM, automação, retenção, recompra e indicação. É dessa leitura que nasce a Base Fiel. Tráfego traz gente. O que constrói empresa previsível é diferenciação, marca, relacionamento e cliente que volta.</p>
-			</section>
-
-			<figure class="sobre-band" data-reveal>
-				<Image src={growth} width={1200} height={520} alt="" />
-			</figure>
-
-			<section class="beliefs" data-reveal>
-				<p class="kicker">Experiência</p>
-				<h2>Onde eu atuei.</h2>
-				<div class="sobre-split">
-					<figure>
-						<Image src={danilo} width={900} height={1200} alt="Danilo Florêncio trabalhando à mesa" />
-					</figure>
-					<ul class="icon-list">
-					<li>Head de Performance na SEOK Wellness, liderando operação de performance e jornada comercial de ponta a ponta, com diagnóstico de gargalos entre marketing e comercial, pipeline, qualificação de leads e automação de CRM.</li>
-					<li>Mentor na Beehive Mentoring.</li>
-					<li>Mídia e performance na HSTK, com contas de alto impacto como Tecnisa e marcas do Grupo Impettus, governança de orçamento, expansão de unidades e leitura para diretoria. Também passagem por redes sociais e aquisição na Rede de Academias Bluefit, referência em wellness.</li>
-					<li>XP Investimentos, com geração de leads para uma estrutura comercial ampla de SDRs, conteúdo para comunicação interna e relacionamento com investidores.</li>
-					<li>MOTIM, com mídia, growth, conteúdo de autoridade, inbound e presença de marca em canais de busca e resposta.</li>
-					<li>RankMyAPP, com mídia programática, anúncios nativos, anúncios em aplicativo e otimização de presença em lojas de aplicativo.</li>
-				</ul>
+			<section class="sob-sec sob-lat" data-reveal>
+				<figure class="sob-lat-foto">
+					<img src="/sobre/danilo-costas.jpg" alt="Danilo Florêncio de costas, olhando a cidade a partir do escritório" width="900" height="1100" loading="lazy" />
+				</figure>
+				<div>
+					<p class="kicker">Experiência</p>
+					<h2>Onde eu atuei.</h2>
+					<ul class="icon-list lead">
+						<li>Head de Performance na SEOK Wellness, liderando operação de performance e jornada comercial de ponta a ponta, com diagnóstico de gargalos entre marketing e comercial, pipeline, qualificação de leads e automação de CRM.</li>
+						<li>Mentor na Beehive Mentoring.</li>
+						<li>Mídia e performance na HSTK, com contas de alto impacto como Tecnisa e marcas do Grupo Impettus, governança de orçamento, expansão de unidades e leitura para diretoria. Também passagem por redes sociais e aquisição na Rede de Academias Bluefit, referência em wellness.</li>
+						<li>XP Investimentos, com geração de leads para uma estrutura comercial ampla de SDRs, conteúdo para comunicação interna e relacionamento com investidores.</li>
+						<li>MOTIM, com mídia, growth, conteúdo de autoridade, inbound e presença de marca em canais de busca e resposta.</li>
+						<li>RankMyAPP, com mídia programática, anúncios nativos, anúncios em aplicativo e otimização de presença em lojas de aplicativo.</li>
+					</ul>
+					<p class="kicker sob-sub">Formação</p>
+					<ul class="lead">
+						<li>Marketing pela Universidade Anhembi Morumbi.</li>
+						<li>Design Gráfico e Ilustração Digital pelo Senac.</li>
+						<li>Gestão de Tecnologia da Informação, em andamento, na Faculdade UniBF.</li>
+						<li>Especialização em WordPress pela Rock University.</li>
+						<li>Inglês em nível intermediário avançado.</li>
+					</ul>
+					<p class="kicker sob-sub">Competências centrais</p>
+					<p class="lead">Custo de aquisição, valor do cliente ao longo do tempo, retorno sobre investimento, funil de vendas, governança de dados, CRM, automação e leitura de gargalo entre marketing e comercial.</p>
 				</div>
-				<p class="kicker">Formação</p>
-				<ul>
-					<li>Marketing pela Universidade Anhembi Morumbi.</li>
-					<li>Design Gráfico e Ilustração Digital pelo Senac.</li>
-					<li>Gestão de Tecnologia da Informação, em andamento, na Faculdade UniBF.</li>
-					<li>Especialização em WordPress pela Rock University.</li>
-					<li>Inglês em nível intermediário avançado.</li>
-				</ul>
-				<p class="kicker">Competências centrais</p>
-				<p>Custo de aquisição, valor do cliente ao longo do tempo, retorno sobre investimento, funil de vendas, governança de dados, CRM, automação e leitura de gargalo entre marketing e comercial.</p>
 			</section>
 
-			<section class="thesis" data-reveal>
-				<p class="kicker">Como eu penso</p>
-				<p>Eu não vendo anúncio isolado como solução. Anúncio sem diferenciação vira leilão de preço. Página sem promessa clara desperdiça clique. WhatsApp sem processo perde conversa boa. Base esquecida é dinheiro parado dentro da própria empresa.</p>
-				<p>Antes de mexer em verba, eu leio oferta, página, atendimento, processo comercial, pós-venda e base de clientes. Depois organizo prioridade, porque empresa que já fatura não precisa de mais barulho. Precisa de clareza para decidir
-
-			<figure class="sobre-band" data-reveal>
-				<Image src={exec} width={1200} height={520} alt="" />
-			</figure> onde colocar energia e dinheiro.</p>
+			<section class="sob-sec sob-lat sob-lat-dir" data-reveal>
+				<div>
+					<p class="kicker">Como eu penso</p>
+					<h2>Antes de aumentar verba, eu procuro onde a operação sangra.</h2>
+					<p class="lead">Eu não vendo anúncio isolado como solução. Anúncio sem diferenciação vira leilão de preço. Página sem promessa clara desperdiça clique. WhatsApp sem processo perde conversa boa. Base esquecida é dinheiro parado dentro da própria empresa.</p>
+					<p class="lead">Antes de mexer em verba, eu leio oferta, página, atendimento, processo comercial, pós-venda e base de clientes. Depois organizo prioridade, porque empresa que já fatura não precisa de mais barulho. Precisa de clareza para decidir onde colocar energia e dinheiro.</p>
+				</div>
+				<figure class="sob-lat-foto">
+					<img src="/sobre/strategy-session.png" alt="Danilo Florêncio apresentando estratégia para o time" width="828" height="768" loading="lazy" />
+				</figure>
 			</section>
 
-			<section class="beliefs light" data-reveal style={`background-image: linear-gradient(rgba(12,12,14,.88), rgba(12,12,14,.88)), url(${growth.src}); background-size: cover; background-position: center;`}>
+			<section class="sob-metodo" data-reveal>
 				<p class="kicker">Método Base Fiel</p>
 				<h2>Quatro movimentos, nesta ordem.</h2>
-				<ol>
+				<ol class="lead">
 					<li><strong>Diagnóstico e diferenciação.</strong> Abrir a operação: funil, campanha, processo comercial e base. Encontrar o gargalo e deixar claro por que o cliente escolheria a empresa sem comparar só preço.</li>
 					<li><strong>Intervenção.</strong> Atacar primeiro o que gera caixa e estanca desperdício, incluindo reativação de base esquecida e corte de campanha que queima dinheiro sem retorno.</li>
 					<li><strong>Sistema.</strong> Organizar aquisição, qualificação, automação, atendimento, retenção e fidelização, para a empresa parar de depender só de urgência e campanha nova.</li>
@@ -132,19 +93,25 @@ const beliefs = [
 				</ol>
 			</section>
 
-			<section class="thesis" data-reveal>
-				<p class="kicker">Para quem é</p>
-				<p><strong>Para quem é:</strong> empresa que já fatura, já vende, já anuncia ou já tem demanda, tem time ou pelo menos operação rodando, e sente que o custo para conquistar cliente sobe enquanto a retenção continua fraca.</p>
-				<p><strong>Para quem não é:</strong> quem ainda não vende nada e procura milagre, quem quer só post bonito, quem quer promessa de resultado sem mudar processo e quem não tem caixa para mídia, time ou estrutura mínima de atendimento.</p>
+			<section class="sob-sec" data-reveal>
+				<p class="kicker">Perguntas frequentes</p>
+				<h2>Antes de decidir.</h2>
+				<details class="sob-faq"><summary>Você atende só wellness?</summary><p>Não. O critério é a empresa já faturar, já vender e ter operação, em qualquer segmento. Wellness, saúde e spa são uma porta forte, onde eu tenho mais bastidor, mas não são um limite.</p></details>
+				<details class="sob-faq"><summary>Como começar?</summary><p>Pelo degrau do seu momento. Se você não mede quanto vale um cliente, comece pela entrada. Se vende e não sabe onde o dinheiro vaza, comece pelo diagnóstico.</p></details>
+				<details class="sob-faq"><summary>O que você analisa primeiro?</summary><p>A operação antes do anúncio. Leio oferta, preço, página, atendimento, processo comercial e base de clientes, e descubro de onde vem a receita e quanto cliente devolve depois da primeira compra. Só depois disso eu mexo em verba.</p></details>
+				<details class="sob-faq"><summary>Se a empresa só usa tráfego pago, você consegue ajudar?</summary><p>Consigo analisar, porque tráfego é uma ferramenta. Eu verifico se a campanha tem oferta e página que sustentam o investimento e se o cliente que ela traz volta. Não vendo gestão diária de campanha como oferta principal.</p></details>
+				<details class="sob-faq"><summary>Como você analisa os canais?</summary><p>Pela etapa, não pelo clique. Olho custo por oportunidade qualificada, taxa de fechamento, ticket e recompra. Canal que traz volume mas não gera cliente que volta fica sob suspeita, mesmo com números bonitos de lead.</p></details>
+				<details class="sob-faq"><summary>Por que o foco é LTV?</summary><p>Porque LTV mostra quanto a empresa pode gastar para conquistar um cliente sem pagar caro demais por ele. Sem essa conta, o dono decide por intuição e costuma cortar o canal errado.</p></details>
+				<details class="sob-faq"><summary>Como você analisa a aquisição?</summary><p>Separo a demanda em três fontes: indicação e marca, campanha e busca ativa pelo cliente certo. Leio o custo de cada uma e a conversão em cada etapa, para decidir onde investir, onde cortar e o que ainda precisa de ajuste.</p></details>
 			</section>
 
 			<section class="contact" id="contato" aria-labelledby="contact-title" data-reveal>
 				<p class="kicker">Próximo passo</p>
-				<h2 id="contact-title">Escolha o caminho certo para o seu momento.</h2>
+				<h2 id="contact-title">Escolha o caminho que faz sentido para o seu momento.</h2>
 				<p><strong>Kit Base Fiel, R$ 97.</strong> Para começar pela ferramenta. Compra direta, com garantia de 7 dias: <a href="https://pay.cakto.com.br/n9z3cmd_1581724">comprar o Kit</a>.</p>
-				<p><strong>Diagnóstico Base Fiel, R$ 497.</strong> Para o mapa da verdade da operação e as prioridades de 30, 60 e 90 dias: <a href="https://florencioconsultoria.com.br/diagnostico/#diagnostico-form">quero o Diagnóstico</a>.</p>
-				<p><strong>Conversa de avaliação.</strong> Para quem ainda tem dúvidas sobre o que precisa para melhorar os resultados. <a href="#conversa">Agende no fim desta página</a>.</p>
-				<p>Mentoria e Consultoria Base Fiel são atendidas por aplicação, em <a href="https://florencioconsultoria.com.br/aplicar/">florencioconsultoria.com.br/aplicar</a>, sem promessa de vaga, preço final ou resultado. WhatsApp: <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a>.</p>
+				<p><strong>Diagnóstico Base Fiel, R$ 497.</strong> Para quem quer o mapa da verdade da operação e as prioridades de 30, 60 e 90 dias. Antes do pagamento, um mini formulário curto: <a href={`${SITE}/diagnostico/#diagnostico-form`}>quero o Diagnóstico</a>.</p>
+				<p><strong>Conversa de avaliação.</strong> Para quem ainda tem dúvidas sobre o que precisa para melhorar os resultados. <a href={`${SITE}/#conversa-home`}>Preencha o formulário e escolha o horário</a>.</p>
+				<p>Mentoria e Consultoria Base Fiel são atendidas por aplicação, em <a href={`${SITE}/mentoria/`}>mentoria</a> e <a href={`${SITE}/consultoria/`}>consultoria</a>, sem promessa de vaga, preço final ou resultado.</p>
 			</section>
 		</main>
 		<Footer />
@@ -379,5 +346,32 @@ const beliefs = [
 		height: auto;
 		border-radius: 14px;
 		display: block;
+	}
+</style>
+
+<style>
+	.sob-sec { padding: 3.5em 0; }
+	.sob-tres { display: grid; gap: 2.5rem; }
+	.sob-foto { margin: 0 auto; max-width: 340px; }
+	.sob-foto img, .sob-lat-foto img { width: 100%; height: auto; border-radius: 14px; display: block; }
+	.sob-lat { display: grid; gap: 2.5rem; align-items: start; }
+	.sob-lat-foto { margin: 0; }
+	.sob-lat-dir .sob-lat-foto { order: 2; }
+	.icon-list { list-style: none; padding: 0; }
+	.icon-list li { position: relative; padding-left: 1.6rem; margin-bottom: 0.9rem; }
+	.icon-list li::before { content: '◆'; position: absolute; left: 0; top: 0.1em; color: #b13a48; font-size: 0.8em; }
+	.sob-sub { margin-top: 2em; }
+	.sob-metodo { padding: 3.5em 0; background: #141416; color: #f4f3ee; }
+	.sob-metodo h2, .sob-metodo .kicker { color: #f4f3ee; }
+	.sob-metodo ol { padding-left: 1.2em; }
+	.sob-metodo li { margin-bottom: 0.8em; }
+	.sob-faq { border-bottom: 1px solid rgba(20,20,20,.12); padding: 0.9em 0; }
+	.sob-faq summary { cursor: pointer; font-weight: 700; }
+	.sob-faq p { margin: 0.6em 0 0; }
+	@media (min-width: 800px) {
+		.sob-tres { grid-template-columns: 1fr 340px 1fr; align-items: center; }
+		.sob-lat { grid-template-columns: 340px 1fr; }
+		.sob-lat-dir { grid-template-columns: 1fr 340px; }
+		.sob-lat-dir .sob-lat-foto { order: 0; }
 	}
 </style>
