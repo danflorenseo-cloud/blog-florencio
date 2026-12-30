@@ -7,7 +7,7 @@ import IscaPrevisibilidade from '../components/IscaPrevisibilidade.astro';
 import Header from '../components/Header.astro';
 import { CATEGORIES, DIAGNOSTICO_FORM_URL, ESCADA, SITE_DESCRIPTION, SITE_TITLE, getCategory } from '../consts';
 import { getPublishedPosts } from '../lib/posts';
-import danilo from '../assets/danilo-sentado.png';
+import danilo from '../assets/home-carro.jpg';
 import { CATEGORY_IMAGES } from '../lib/category-images';
 
 const posts = (await getPublishedPosts()).slice(0, 3);
@@ -34,7 +34,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 					</p>
 				</div>
 				<figure class="hero-photo">
-					<Image src={danilo} width={640} height={800} alt="Danilo Florêncio sentado em escritório" loading="eager" />
+					<Image src={danilo} width={640} height={800} alt="Danilo Florêncio dentro de um carro" loading="eager" />
 				</figure>
 			</section>
 
