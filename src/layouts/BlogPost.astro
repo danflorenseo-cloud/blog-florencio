@@ -6,7 +6,6 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR, DIAGNOSTICO_FORM_URL, ISCAS, getCategory } from '../consts';
 import IscaPrevisibilidade from '../components/IscaPrevisibilidade.astro';
-import NewsletterForm from '../components/NewsletterForm.astro';
 import { CATEGORY_IMAGES } from '../lib/category-images';
 
 interface Related {
@@ -50,6 +49,9 @@ const {
 	related = [],
 } = Astro.props;
 const cat = getCategory(category);
+// Links de compartilhamento: sem scripts de terceiros, só URLs públicas.
+const shareUrl = encodeURIComponent(Astro.url.href);
+const shareText = encodeURIComponent(title);
 // Sem capa própria, o artigo usa a imagem da categoria.
 const hero = heroImage ?? CATEGORY_IMAGES[category];
 const readMinutes = 6;
@@ -119,9 +121,13 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 				<div class="layout">
 					<aside class="rail" aria-label="Neste artigo">
 						<div class="rail-sticky">
-							<p class="rail-label">Neste artigo</p>
-							<ol class="toc" id="toc"></ol>
 							<p class="rail-label">Compartilhar</p>
+							<ul class="social">
+								<li><a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">WhatsApp</a></li>
+								<li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener">LinkedIn</a></li>
+								<li><a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} target="_blank" rel="noopener">Facebook</a></li>
+								<li><a href={`https://x.com/intent/post?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener">X</a></li>
+							</ul>
 							<button class="share" type="button" id="copy-link">Copiar link</button>
 							<span class="share-ok" id="copy-ok" hidden>Link copiado</span>
 						</div>
@@ -183,7 +189,6 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 					</div>
 				</div>
 			</article>
-			<NewsletterForm categoria={category} />
 		</main>
 		<Footer />
 		<script>
@@ -531,6 +536,26 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 	}
 	.toc li a:hover {
 		text-decoration: underline;
+	}
+	.social {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1em;
+		display: grid;
+		gap: 6px;
+	}
+	.social a {
+		display: block;
+		padding: 0.5em 0.8em;
+		border-radius: var(--r-ctrl);
+		border: 1px solid rgba(43, 43, 43, 0.15);
+		color: #2b2b2b;
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.social a:hover {
+		background: #2b2b2b;
+		color: #f4f3ee;
 	}
 	.share {
 		font: inherit;
