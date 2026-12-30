@@ -53,10 +53,15 @@ const itens = [
 		border: 1px solid rgba(244, 243, 238, 0.08);
 	}
 	.isca__img {
-		flex-basis: 100%;
-		width: 100%;
+		flex: 0 0 300px;
+		width: 300px;
+		max-width: 100%;
 		height: auto;
 		border-radius: 10px;
+	}
+	.isca--destaque > div {
+		flex: 1 1 260px;
+		min-width: 0;
 	}
 	.isca--destaque h2 {
 		font-size: 1.5em;
@@ -107,6 +112,10 @@ const itens = [
 	@media (max-width: 600px) {
 		.isca--destaque {
 			padding: 1.2em;
+		}
+		.isca__img {
+			flex-basis: 100%;
+			width: 100%;
 		}
 		.isca__btn {
 			width: 100%;
