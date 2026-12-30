@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-horizontal-light.png';
 import { MAIN_SITE_URL } from '../consts';
 import IscaPrevisibilidade from './IscaPrevisibilidade.astro';
+import NewsletterForm from './NewsletterForm.astro';
 
 const year = new Date().getFullYear();
 const AGENDA_URL = 'https://meet.brevo.com/danflorenseo/borderless?l=conversa-avaliacao';
@@ -11,10 +12,12 @@ const AGENDA_URL = 'https://meet.brevo.com/danflorenseo/borderless?l=conversa-av
 <footer id="conversa">
 	<div class="container">
 	<IscaPrevisibilidade variante="discreta" />
+	<NewsletterForm />
 	<div class="foot-bottom">
 		<p>&copy; {year} Danilo Florêncio. Todos os direitos reservados.</p>
 		<nav aria-label="Rodapé">
 			<a href={MAIN_SITE_URL}>Site principal</a>
+			<a href="/contato/">Contato</a>
 			<a href="/privacidade/">Política de Privacidade</a>
 			<a href="/privacidade/#termos">Termos de Uso</a>
 		</nav>

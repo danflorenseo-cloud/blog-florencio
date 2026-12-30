@@ -1,0 +1,80 @@
+---
+// Newsletter do blog. Grava na lista Blog Newsletter (ID 7) pelo Worker. Sucesso só após o Brevo aceitar.
+import { LEAD_API } from '../consts';
+interface Props {
+	categoria?: string;
+}
+const { categoria = '' } = Astro.props;
+---
+
+<section class="newsletter" aria-labelledby="newsletter-title">
+	<p class="nl-kicker">Newsletter</p>
+	<h2 id="newsletter-title">Receba os próximos textos.</h2>
+	<p class="nl-lede">Um texto por vez sobre aquisição, LTV, previsibilidade e decisão. Sem spam.</p>
+	<form class="nl-form" data-newsletter data-endpoint={LEAD_API} data-categoria={categoria} novalidate>
+		<input class="nl-hp" type="text" name="site_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" />
+		<label>Nome<input type="text" name="nome" autocomplete="name" required /></label>
+		<label>E-mail<input type="email" name="email" inputmode="email" autocomplete="email" required /></label>
+		<label class="nl-consent"><input type="checkbox" name="lgpd" required /><span>Concordo em receber a newsletter por e-mail e com o uso dos meus dados para esse envio, conforme a <a href="/privacidade/">política de privacidade</a>.</span></label>
+		<button class="nl-btn" type="submit">Assinar a newsletter</button>
+		<p class="nl-status" role="status" aria-live="polite"></p>
+	</form>
+</section>
+
+<script>
+	const forms = document.querySelectorAll<HTMLFormElement>('form[data-newsletter]');
+	const params = new URLSearchParams(location.search);
+	forms.forEach((form) => {
+		const status = form.querySelector<HTMLElement>('.nl-status');
+		const button = form.querySelector<HTMLButtonElement>('button');
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (status) status.textContent = '';
+			if ((form.querySelector<HTMLInputElement>('input[name="site_confirm"]')?.value ?? '') !== '') return;
+			if (!form.checkValidity()) {
+				form.reportValidity();
+				return;
+			}
+			const v = (n: string) => (form.querySelector<HTMLInputElement>(`input[name="${n}"]`)?.value ?? '').trim();
+			if (button) { button.disabled = true; button.textContent = 'Enviando...'; }
+			const ok = await fetch(`${form.dataset.endpoint ?? ''}/blog-newsletter`, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({
+					nome: v('nome'),
+					email: v('email'),
+					consentimento: form.querySelector<HTMLInputElement>('input[name="lgpd"]')?.checked === true,
+					categoria: form.dataset.categoria ?? '',
+					pagina: location.pathname,
+					utm_source: params.get('utm_source') ?? '',
+					utm_medium: params.get('utm_medium') ?? '',
+					utm_campaign: params.get('utm_campaign') ?? '',
+				}),
+			}).then((r) => r.ok).catch(() => false);
+			if (ok) {
+				form.reset();
+				if (status) status.textContent = 'Inscrição confirmada. Você vai receber os próximos textos por e-mail.';
+			} else if (status) {
+				status.textContent = 'Não consegui registrar sua inscrição agora. Tente novamente.';
+			}
+			if (button) { button.disabled = false; button.textContent = 'Assinar a newsletter'; }
+		});
+	});
+</script>
+
+<style>
+	.newsletter { margin: 3em auto 1.5em; max-width: 720px; padding: 1.6em; border-radius: 14px; background: #17171a; color: #f4f3ee; border: 1px solid rgba(244,243,238,.08); }
+	.nl-kicker { font-size: .75em; letter-spacing: .12em; text-transform: uppercase; color: #e8a0a8; font-weight: 700; margin: 0 0 .5em; }
+	.newsletter h2 { font-size: 1.5em; margin: 0 0 .3em; color: #f4f3ee; }
+	.nl-lede { color: #c9c7bf; margin: 0 0 1em; }
+	.nl-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+	.nl-form label { display: grid; gap: .3em; font-size: .88em; font-weight: 600; min-width: 0; }
+	.nl-form input[type='text'], .nl-form input[type='email'] { min-height: 46px; padding: .6em .9em; border-radius: 10px; border: 1px solid rgba(244,243,238,.14); background: #0f0f10; color: #f4f3ee; font-size: 16px; font-weight: 400; }
+	.nl-consent { grid-column: 1 / -1; display: flex !important; align-items: flex-start; gap: 10px; font-weight: 400 !important; font-size: .85em !important; color: #c9c7bf; }
+	.nl-consent a { color: #e8a0a8; }
+	.nl-btn { grid-column: 1 / -1; justify-self: start; min-height: 46px; padding: 0 1.4em; border: 0; border-radius: 999px; background: var(--brand, #b8232f); color: #fff; font-weight: 700; cursor: pointer; }
+	.nl-btn:disabled { opacity: .6; cursor: default; }
+	.nl-status { grid-column: 1 / -1; margin: 0; color: #e8a0a8; }
+	.nl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+	@media (max-width: 600px) { .nl-form { grid-template-columns: 1fr; } .newsletter { padding: 1.2em; } }
+</style>

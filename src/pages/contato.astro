@@ -1,0 +1,104 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { LEAD_API } from '../consts';
+const assuntos = ['Mentoria', 'Consultoria', 'Diagnóstico', 'Parceria', 'Patrocínio', 'Evento', 'Palestra', 'Imprensa', 'Outro'];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title="Contato | Florêncio Consultoria" description="Fale com Danilo Florêncio sobre mentoria, consultoria, diagnóstico, parceria, patrocínio, evento, palestra ou imprensa." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="contato-hero">
+				<p class="kicker">Contato</p>
+				<h1>Fale com a Florêncio Consultoria.</h1>
+				<p class="lead">Conte o seu assunto e a sua empresa. Eu respondo pelo e-mail ou pelo WhatsApp informados. Responder não significa aceitar um projeto, nem garante vaga ou preço.</p>
+			</section>
+			<section class="contato-form-wrap">
+				<form class="contato-form" data-endpoint={LEAD_API} novalidate>
+					<input class="hp" type="text" name="site_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" />
+					<label>Nome completo<input type="text" name="nome" autocomplete="name" required /></label>
+					<label>E-mail<input type="email" name="email" inputmode="email" autocomplete="email" required /></label>
+					<label>WhatsApp com DDD<input type="tel" name="whats" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required /></label>
+					<label>Empresa<input type="text" name="empresa" autocomplete="organization" required /></label>
+					<label>Segmento<input type="text" name="segmento" placeholder="Ex.: wellness, saúde, varejo" required /></label>
+					<label>Cargo<input type="text" name="cargo" autocomplete="organization-title" required /></label>
+					<label class="full">Assunto
+						<select name="assunto" required>
+							<option value="">Selecione</option>
+							{assuntos.map((a) => <option>{a}</option>)}
+						</select>
+					</label>
+					<label class="full">Mensagem<textarea name="mensagem" rows="5" maxlength="2000" required></textarea></label>
+					<label class="full consent"><input type="checkbox" name="lgpd" required /><span>Concordo com o contato sobre este assunto e com o uso dos meus dados conforme a <a href="/privacidade/">política de privacidade</a>.</span></label>
+					<div class="full envio">
+						<button class="btn" type="submit">Enviar mensagem</button>
+						<p class="status" role="status" aria-live="polite"></p>
+					</div>
+				</form>
+			</section>
+		</main>
+		<Footer />
+
+		<script>
+			const form = document.querySelector<HTMLFormElement>('form.contato-form');
+			const status = form?.querySelector<HTMLElement>('.status');
+			const params = new URLSearchParams(location.search);
+			form?.addEventListener('submit', async (e) => {
+				e.preventDefault();
+				if (status) status.textContent = '';
+				if ((form.querySelector<HTMLInputElement>('input[name="site_confirm"]')?.value ?? '') !== '') return;
+				if (!form.checkValidity()) {
+					form.reportValidity();
+					return;
+				}
+				const v = (n: string) => (form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`[name="${n}"]`)?.value ?? '').trim();
+				const button = form.querySelector<HTMLButtonElement>('button');
+				if (button) { button.disabled = true; button.textContent = 'Enviando...'; }
+				const ok = await fetch(`${form.dataset.endpoint ?? ''}/blog-contato`, {
+					method: 'POST',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({
+						nome: v('nome'), email: v('email'), whats: v('whats'), empresa: v('empresa'),
+						segmento: v('segmento'), cargo: v('cargo'), assunto: v('assunto'), mensagem: v('mensagem'),
+						consentimento: form.querySelector<HTMLInputElement>('input[name="lgpd"]')?.checked === true,
+						pagina: location.pathname,
+						utm_source: params.get('utm_source') ?? '', utm_medium: params.get('utm_medium') ?? '', utm_campaign: params.get('utm_campaign') ?? '',
+					}),
+				}).then((r) => r.ok).catch(() => false);
+				if (ok) {
+					form.reset();
+					if (status) status.textContent = 'Recebido. Respondo pelo e-mail ou WhatsApp informados.';
+				} else if (status) {
+					status.textContent = 'Não consegui registrar sua mensagem agora. Tente novamente.';
+				}
+				if (button) { button.disabled = false; button.textContent = 'Enviar mensagem'; }
+			});
+		</script>
+	</body>
+</html>
+
+<style>
+	main { max-width: 860px; margin: 0 auto; padding: 3em 1.25em 2em; }
+	.kicker { font-size: .78em; letter-spacing: .14em; text-transform: uppercase; color: #e8a0a8; font-weight: 700; margin: 0 0 .6em; }
+	h1 { font-size: clamp(2em, 4vw, 2.8em); line-height: 1.1; margin: 0 0 .4em; }
+	.lead { color: #c9c7bf; }
+	.contato-form-wrap { margin-top: 2em; }
+	.contato-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #17171a; border: 1px solid rgba(244,243,238,.08); border-radius: 20px; padding: 2em; }
+	.contato-form label { display: grid; gap: .35em; font-size: .88em; font-weight: 600; min-width: 0; }
+	.contato-form .full { grid-column: 1 / -1; }
+	.contato-form input[type='text'], .contato-form input[type='email'], .contato-form input[type='tel'], .contato-form select, .contato-form textarea { min-height: 48px; padding: .65em .9em; border-radius: 10px; border: 1px solid rgba(244,243,238,.14); background: #0f0f10; color: #f4f3ee; font-size: 16px; font-weight: 400; font-family: inherit; }
+	.contato-form textarea { min-height: 120px; resize: vertical; }
+	.contato-form .consent { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; font-size: .85em; color: #c9c7bf; }
+	.contato-form .consent a { color: #e8a0a8; }
+	.envio { display: grid; gap: 10px; }
+	.envio .btn { justify-self: start; }
+	.status { margin: 0; color: #e8a0a8; }
+	.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+	@media (max-width: 600px) { .contato-form { grid-template-columns: 1fr; padding: 1.2em; } }
+</style>

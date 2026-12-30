@@ -6,6 +6,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR, DIAGNOSTICO_FORM_URL, ISCAS, getCategory } from '../consts';
 import IscaPrevisibilidade from '../components/IscaPrevisibilidade.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
 import { CATEGORY_IMAGES } from '../lib/category-images';
 
 interface Related {
@@ -182,6 +183,7 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 					</div>
 				</div>
 			</article>
+			<NewsletterForm categoria={category} />
 		</main>
 		<Footer />
 		<script>
