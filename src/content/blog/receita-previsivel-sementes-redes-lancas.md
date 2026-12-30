@@ -12,6 +12,8 @@ Se a sua empresa parasse de anunciar amanhã, quanta receita continuaria entrand
 
 **Previsibilidade não vem de sorte. Vem de saber de onde a demanda nasce.**
 
+![Equipe revisando sinais de demanda](../../assets/digital-operations.png)
+
 Quando a resposta é "não sei", a reação costuma ser a mesma: mais desconto, mais verba e mais pressão no comercial. O problema quase nunca é esforço. É falta de leitura do sistema.
 
 ## Três fontes de demanda
