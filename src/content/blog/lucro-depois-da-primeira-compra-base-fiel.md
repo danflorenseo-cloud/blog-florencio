@@ -5,6 +5,7 @@ category: "depois-da-primeira-compra"
 stage: "consideracao"
 pubDate: '2026-12-29'
 heroImage: '../../assets/team-strategy-2.png'
+tags: ["base", "reativação", "recompra", "indicação", "LTV"]
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---

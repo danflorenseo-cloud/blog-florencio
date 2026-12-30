@@ -33,6 +33,7 @@ interface Props {
 	transcript?: string;
 	noindex?: boolean;
 	related?: Related[];
+	tags?: string[];
 }
 
 const {
@@ -47,6 +48,7 @@ const {
 	transcript,
 	noindex,
 	related = [],
+	tags = [],
 } = Astro.props;
 const cat = getCategory(category);
 // Links de compartilhamento: sem scripts de terceiros, só URLs públicas.
@@ -134,6 +136,14 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 							</ul>
 							<button class="share" type="button" id="copy-link">Copiar link</button>
 							<span class="share-ok" id="copy-ok" hidden>Link copiado</span>
+							{tags.length > 0 && (
+								<div class="tags">
+									<p class="rail-label">Temas</p>
+									{tags.map((t) => (
+										<a class="tag" href={`/tags/${encodeURIComponent(t.toLowerCase())}/`}>{t}</a>
+									))}
+								</div>
+							)}
 						</div>
 					</aside>
 
@@ -580,6 +590,29 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 	}
 	.toc-wrap[open] .toc-toggle::after {
 		content: ' –';
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-items: center;
+	}
+	.tags .rail-label {
+		width: 100%;
+		margin-top: 1.4em;
+	}
+	.tag {
+		font-size: 0.82em;
+		padding: 0.3em 0.7em;
+		border-radius: 999px;
+		background: #ffffff;
+		border: 1px solid rgba(43, 43, 43, 0.15);
+		color: #5c1a21;
+		text-decoration: none;
+	}
+	.tag:hover {
+		background: #2b2b2b;
+		color: #f4f3ee;
 	}
 	.social {
 		list-style: none;

@@ -5,6 +5,7 @@ category: "marca-que-fica"
 stage: "descoberta"
 pubDate: '2026-12-29'
 heroImage: '../../assets/executive-office.png'
+tags: ["marca", "identidade", "confiança", "memória", "preço"]
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---

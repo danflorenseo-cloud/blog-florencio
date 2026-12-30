@@ -20,6 +20,8 @@ const blog = defineCollection({
 			chapters: z.array(z.object({ time: z.string(), title: z.string() })).optional(),
 			// Transcrição editada, em parágrafos separados por linha em branco.
 			transcript: z.string().optional(),
+			// Palavras-chave para levar a outros artigos (máximo 5).
+			tags: z.array(z.string()).max(5).default([]),
 			// Rascunhos aparecem só no modo de desenvolvimento.
 			draft: z.boolean().default(false),
 		}),

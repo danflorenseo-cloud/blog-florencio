@@ -5,6 +5,7 @@ category: "bastidor-de-decisao"
 stage: "consideracao"
 pubDate: '2026-12-29'
 heroImage: '../../assets/strategy-session.png'
+tags: ["auditoria", "sangria", "anúncio", "WhatsApp", "pós-venda"]
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---

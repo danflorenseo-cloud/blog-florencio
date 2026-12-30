@@ -4,6 +4,7 @@ description: "Previsibilidade não nasce de contratar mais vendedor nem de aumen
 category: "previsibilidade"
 stage: "consideracao"
 pubDate: '2026-12-29'
+tags: ["previsibilidade", "indicação", "sementes", "redes", "lanças"]
 draft: false
 ---
 

@@ -5,6 +5,7 @@ category: "previsibilidade"
 stage: "consideracao"
 pubDate: '2026-12-29'
 heroImage: '../../assets/growth-team-dashboard.png'
+tags: ["previsibilidade", "pico", "caixa", "capacidade", "rotina"]
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---

@@ -11,9 +11,15 @@ export async function getStaticPaths() {
 		props: {
 			post,
 			related: posts
-				.filter((p) => p.id !== post.id && p.data.category === post.data.category)
+				.filter((p) => p.id !== post.id)
+				.map((p) => ({
+					p,
+					score: p.data.tags.filter((t) => post.data.tags.includes(t)).length + (p.data.category === post.data.category ? 1 : 0),
+				}))
+				// Mais parecidos primeiro; sem parentesco, os mais recentes (a lista já vem do mais novo).
+				.sort((a, b) => b.score - a.score)
 				.slice(0, 3)
-				.map((p) => ({ id: p.id, ...p.data })),
+				.map(({ p }) => ({ id: p.id, ...p.data })),
 		},
 	}));
 }

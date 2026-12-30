@@ -5,6 +5,7 @@ category: "preco-sem-desconto"
 stage: "consideracao"
 pubDate: '2026-12-29'
 heroImage: '../../assets/executive-vision.png'
+tags: ["desconto", "diferenciação", "margem", "preço", "proposta"]
 draft: false
 # video: ID do YouTube (ex.: dQw4w9WgXcQ) — preencher quando o episódio estiver pronto
 ---
