@@ -19,6 +19,8 @@ A primeira venda tem uma função clara. Ela paga a aquisição e prova que exis
 
 Considere um exemplo ilustrativo, sem relação com nenhum cliente real. Imagine uma empresa que investe cem reais para conquistar um cliente e recebe cento e vinte reais na primeira compra, antes de descontar impostos, taxas, produto, equipe e entrega. A sobra aparente é pequena e pode desaparecer na operação. Se esse mesmo cliente volta duas vezes ao longo do ano, sem exigir novo investimento equivalente em mídia, a conta muda de natureza. A aquisição já foi paga. As compras seguintes carregam custo de atendimento e entrega, mas não carregam o mesmo pedágio de entrada. O exemplo é simples de propósito. Ele mostra que a pergunta certa não é apenas quanto custou trazer o cliente. A pergunta certa é quanto esse cliente gera ao longo da relação e quanto custa manter essa relação viva.
 
+> Ativo é aquilo que continua produzindo valor depois do esforço inicial.
+
 ## Cliente como ativo, não como evento isolado
 
 Ativo é aquilo que continua produzindo valor depois do esforço inicial. Uma lista de clientes bem cuidada se comporta assim. Ela guarda histórico de compra, preferência, data de retorno provável, objeções ouvidas, motivos de satisfação e sinais de insatisfação. Com esse registro, a empresa consegue decidir quem deve receber uma conversa de continuidade, quem precisa de cuidado antes de qualquer oferta e quem já demonstrou abertura para indicar. Sem registro, a base vira uma planilha fria ou um monte de conversas perdidas no WhatsApp. A empresa possui nomes, mas não possui memória comercial.
@@ -50,6 +52,16 @@ No segundo dia, a conversa começa por um lote pequeno de clientes recentes, por
 No quarto dia, a abordagem alcança quem comprou há mais tempo. A mensagem reconhece a distância sem culpar o cliente. Ninguém some por maldade na maioria dos casos. A rotina toma conta, a necessidade muda e a empresa sai da cabeça. No quinto dia, o e-mail pode apoiar quem tem endereço válido e ainda não respondeu, reforçando o mesmo próximo passo, sem trocar a oferta no meio do caminho. No sexto dia, o retorno acontece apenas com quem respondeu, pediu informação ou deixou a conversa aberta. No sétimo dia, a gestão lê os números com calma: quantas pessoas receberam, quantas responderam, quantas avançaram, quantas compraram e quais objeções apareceram com as palavras do próprio cliente.
 
 Esse plano não promete resposta nem venda. Ele promete leitura. E leitura boa vale dinheiro porque evita decisão cega. Se a base responde e não compra, o problema pode estar na oferta de retorno. Se a base nem responde, o problema pode estar no cadastro, no canal ou na lembrança da marca. Se a base compra rápido, a empresa descobriu receita escondida e precisa transformar reativação em rotina. Em todos os cenários, o gestor sai da semana sabendo mais sobre o próprio ativo do que sabia antes.
+
+| Dia | O que fazer |
+| --- | --- |
+| 1 | Separar a base por tempo de compra e tirar contatos inválidos |
+| 2 | Enviar para um lote pequeno de clientes recentes |
+| 3 | Ajustar a mensagem pelas respostas reais |
+| 4 | Alcançar quem comprou há mais tempo, sem culpar o cliente |
+| 5 | Reforçar com e-mail, sem trocar a oferta |
+| 6 | Retornar só a quem respondeu ou deixou a conversa aberta |
+| 7 | Ler os números: recebidos, respondidos, avançados e comprados |
 
 ## O que medir antes de acelerar a aquisição
 

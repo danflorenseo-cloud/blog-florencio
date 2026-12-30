@@ -57,11 +57,22 @@ O abandono da base costuma ter causas banais. Ninguém é dono da rotina. O cada
 
 Considere um exemplo ilustrativo, sem relação com nenhum cliente real. Imagine duas empresas com o mesmo investimento em anúncio. A primeira fecha a venda e encerra a relação. A segunda registra o histórico, acompanha o uso, lembra o cliente no ciclo certo e facilita a indicação. Mesmo que as duas conquistem o mesmo número de clientes novos, a segunda constrói receita futura com menos dependência de mídia. O exemplo não prova resultado de ninguém. Ele apenas mostra por que a base entra na auditoria com o mesmo peso do anúncio.
 
+| Etapa | O que eu procuro |
+| --- | --- |
+| Anúncio | Promessa e público |
+| Página | Continuidade da promessa |
+| WhatsApp | Tempo, contexto e registro |
+| Venda | Margem e próximo passo |
+| Pós-venda | A segunda compra |
+| Base | Ativo ou abandono |
+
 ## A ordem de prioridade da auditoria
 
 Depois de percorrer o caminho inteiro, a auditoria precisa virar ordem de prioridade. Sem ordem, a empresa tenta corrigir tudo ao mesmo tempo, cansa a equipe e não sabe qual mudança produziu efeito. A primeira prioridade é estancar a sangria que destrói margem hoje. Isso pode ser promessa enganosa no anúncio, página que quebra a expectativa, atendimento que perde conversa qualificada ou desconto que inviabiliza a entrega. Sangria ativa vem antes de projeto bonito.
 
 A segunda prioridade é melhorar a passagem entre etapas. Página que confirma a promessa, WhatsApp que responde com contexto, venda que termina com próximo passo e registro que permite retomada. Essa camada costuma liberar resultado do tráfego que a empresa já paga. A terceira prioridade é ativar a base e o pós-venda, porque recompra e indicação reduzem a dependência de aquisição e protegem o caixa nos meses de mídia mais cara. A quarta prioridade, só então, é escalar aquisição com mais verba, novos criativos e novos canais.
+
+> Quem responde a isso decide prioridade.
 
 ## A decisão que fica para a gestão
 

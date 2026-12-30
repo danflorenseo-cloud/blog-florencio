@@ -67,6 +67,16 @@ Também ajuda separar preço de condição de pagamento. Às vezes, o cliente n�
 
 Por fim, a empresa precisa aceitar que nem todo cliente deve comprar. Cliente que só decide pelo menor preço, sem considerar método, risco e experiência, pode custar caro em atendimento, retrabalho e desgaste da equipe. Dizer não com respeito, ou indicar um caminho mais simples, protege a operação e mantém a marca coerente para quem valoriza a diferença.
 
+| Elemento | Pergunta que precisa ter resposta |
+| --- | --- |
+| Cliente certo | Para quem somos a melhor escolha? |
+| Problema nomeado | Que problema resolvemos com mais profundidade? |
+| Método próprio | Em quais etapas entregamos, com nome e limite? |
+| Prova responsável | O que sustenta a promessa, sem exagero? |
+| Experiência coerente | O que o cliente vive do primeiro contato ao pós-venda? |
+
+> Preço sem contexto assusta. Preço com contexto vira decisão.
+
 ## Erros que empurram a empresa para a guerra de preço
 
 O erro mais comum é copiar o concorrente. A empresa olha a oferta vizinha, iguala o pacote, iguala a promessa e tenta ganhar no preço. Nesse movimento, ela abre mão da própria história e entra em uma disputa em que sempre existirá alguém disposto a cobrar menos. Copiar pode trazer uma referência inicial, mas não constrói preferência.

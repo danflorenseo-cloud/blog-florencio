@@ -71,6 +71,15 @@ Um pico saudável não é medido apenas por faturamento. O decisor deve acompanh
 
 Também vale acompanhar a origem da venda. Quanto veio da base, quanto veio de aquisição nova e quanto veio de indicação. Essa leitura revela dependência. Se quase tudo veio de mídia fria com desconto alto, a empresa pode ter comprado receita cara. Se uma parte relevante veio da base e de clientes que voltaram, existe um ativo sendo fortalecido.
 
+| Indicador | O que mostra |
+| --- | --- |
+| Margem por oferta | Se a campanha criou valor ou só movimentou receita |
+| Custo de aquisição | Quanto custa trazer cada cliente novo |
+| Recompra posterior | Se quem comprou no pico voltou |
+| Cancelamento e devolução | Se a entrega cumpriu o prometido |
+| Tempo de entrega | Se a capacidade aguentou o volume |
+| Entrada real de caixa | O que de fato entrou, não só o que foi vendido |
+
 ## Erros que transformam pico em sangria
 
 O primeiro erro é começar tarde. Quando a preparação fica para as últimas semanas, a empresa paga mais caro por mídia, produção, estoque e equipe. Ela também perde tempo para aquecer a base e testar a oferta. O resultado é uma campanha pressionada, com desconto maior do que o necessário e pouca margem para corrigir rota.

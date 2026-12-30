@@ -77,6 +77,14 @@ Em empresa menor, a mesma pessoa pode acumular funções por um tempo. O que nã
 
 A leitura certa é por conversão de etapa, não por atividade solta. Ligação, mensagem e reunião só importam quando viram oportunidade qualificada, proposta, venda, recompra ou indicação.
 
+| Fonte | O que é | Ponto de atenção |
+| --- | --- | --- |
+| **Sementes** | Indicação, marca e cliente que volta | Quase ninguém cuida disso |
+| **Redes** | Campanha, busca, conteúdo e mídia paga | Volume sem critério vira caixa apertado |
+| **Lanças** | Busca ativa do cliente que a empresa escolheu | Exige dono e critério claros |
+
+> Cada fonte pede um remédio diferente.
+
 ## O que medir toda semana
 
 Previsibilidade pede rotina curta de decisor, não planilha gigante que ninguém abre.

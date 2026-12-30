@@ -63,6 +63,13 @@ Uma auditoria simples começa pelos pontos de contato que o cliente realmente v�
 
 Depois, observe a linguagem que os clientes usam para descrever a empresa. Avaliações, mensagens, indicações e conversas comerciais revelam a identidade percebida. Se os clientes elogiam apenas preço, a marca pode estar ocupando um lugar frágil. Se elogiam critério, cuidado, clareza ou resultado, existe um território mais defensável. A gestão deve registrar essas palavras e comparar com a identidade que pretende construir.
 
+| Camada | Pergunta que o cliente faz |
+| --- | --- |
+| Memória | Lembro desta empresa no momento certo? |
+| Confiança | A experiência confirma o que a marca promete? |
+| Disposição para pagar | O valor percebido supera o risco? |
+| Recompra e indicação | Consigo explicar por que indicar? |
+
 ## Erros que apagam a marca da cabeça do cliente
 
 O primeiro erro é trocar de mensagem a cada campanha. A empresa fala de um benefício em um mês, de outro benefício no mês seguinte e de uma promoção logo depois. O cliente não consegue formar uma associação estável. A mídia gera exposição, mas a memória não acumula significado. O resultado é uma marca conhecida de forma superficial e esquecida no momento da decisão.
@@ -82,6 +89,8 @@ Para o decisor, o ganho está na combinação entre margem e continuidade. Uma b
 A pergunta central não é se a sua marca é bonita. A pergunta central é se ela ocupa um lugar claro na cabeça do cliente certo e se esse lugar sustenta preço, recompra e indicação. Cliente compra função, mas decide também pela pessoa que quer ser. Quando a empresa entende essa camada, ela para de competir apenas por condição comercial e começa a construir preferência.
 
 Leve para a reunião três decisões. Defina a identidade que a empresa quer sustentar. Identifique os sinais que hoje contradizem essa identidade. Escolha as correções que mais protegem margem e confiança. Marca que fica na cabeça não nasce de um slogan isolado. Ela nasce de repetição coerente, de experiência confirmada e de uma base tratada como ativo de caixa.
+
+> Marca que fica na cabeça não nasce de um slogan isolado.
 
 ## Perguntas para reunião
 

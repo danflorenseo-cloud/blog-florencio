@@ -59,6 +59,15 @@ Reativar a base não significa disparar mensagem para todo mundo sem critério. 
 
 A marca entra nessa conta como memória. Quando o cliente lembra da empresa antes de comparar preço, a conversa comercial começa com uma referência de qualidade e confiança. Branding, aqui, não é enfeite. É diferenciação e prova repetidas para a empresa ser lembrada pela razão certa.
 
+| Conceito | Pergunta que ele responde |
+| --- | --- |
+| Custo de aquisição | Quanto custa transformar uma pessoa em cliente? |
+| LTV em margem | Quanto esse cliente devolve ao longo da relação? |
+| Custo por lead x por cliente | O contato barato vira compra com custo razoável? |
+| Indicação | Quanto da receita chega com confiança já emprestada? |
+
+> A leitura executiva, portanto, coloca demanda, cliente novo e margem devolvida lado a lado.
+
 ## A ordem da decisão antes de aumentar a verba
 
 Antes de aumentar a verba, o empresário pode seguir uma ordem simples de decisão. Primeiro, ele confirma se a conta de aquisição está completa e se o critério é o mesmo do mês anterior. Depois, ele verifica quanta margem o cliente médio devolve no período analisado e em quanto tempo essa margem cobre o custo de conquista. Em seguida, ele olha para a base e pergunta quanto da receita do mês veio de cliente antigo, de indicação e de cliente novo. Só então ele decide se o próximo real vai para mídia, para reativação, para atendimento ou para melhorar a oferta.
