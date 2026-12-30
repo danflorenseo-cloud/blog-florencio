@@ -303,6 +303,24 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 	.paper .prose ol {
 		padding-left: 1.2em;
 	}
+	.paper .prose table {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 1.6em 0;
+		font-size: 0.92em;
+		line-height: 1.5;
+	}
+	.paper .prose th,
+	.paper .prose td {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.7em 0.8em;
+		border-bottom: 1px solid rgba(43, 43, 43, 0.18);
+	}
+	.paper .prose th {
+		font-weight: 700;
+		border-bottom: 2px solid #2b2b2b;
+	}
 	.paper .prose li {
 		margin-bottom: 0.5em;
 	}
@@ -506,8 +524,8 @@ const transcriptParagraphs = (transcript ?? '').split(/\n\s*\n/).map((p) => p.tr
 
 	.layout {
 		display: grid;
-		grid-template-columns: 220px minmax(0, 1fr);
-		gap: 56px;
+		grid-template-columns: 190px minmax(0, 1fr);
+		gap: 40px;
 		margin-top: 2.5em;
 	}
 	.rail-sticky {
